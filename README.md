@@ -25,3 +25,14 @@ Documentação principal em português brasileiro. Manter termos técnicos em in
 ## Governança
 
 Consultar [GOVERNANCA](https://github.com/carlos-andrade/GOVERNANCA) quando aplicável. Preservar histórico, evitar sobrescritas desnecessárias e manter as alterações na branch principal (`main`), conforme orientação do projeto.
+
+
+## Aplicação financeira — Pareto Flow
+
+Aplicação exploratória do Princípio de Pareto ao fluxo de mercado, com foco em WINFUT e WDOFUT:
+- [Especificação técnica V1](docs/PARETO_FLOW_ESPECIFICACAO_TECNICA_V1.md)
+- [Arquitetura V1](docs/PARETO_FLOW_ARQUITETURA_V1.md)
+- [Estudo aplicado ao mercado futuro](aplicacoes/PARETO_FLOW_MERCADO_FUTURO.md)
+- [Protótipo temporal NTSL](ferramentas/PARETO_FLOW_V1_PROTOTIPO_NTSL.ntsl)
+
+O protótipo está experimental e ainda requer compilação e validação no Profit One. A análise por preço real permanece condicionada à disponibilidade de dados compatíveis; não presumir aderência à proporção 80/20.
