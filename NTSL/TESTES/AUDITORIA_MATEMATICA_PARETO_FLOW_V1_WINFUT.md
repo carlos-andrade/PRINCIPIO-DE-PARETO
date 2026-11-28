@@ -80,87 +80,51 @@ Portanto, a primeira amostra tem **reconciliação numérica e identidade tempor
 A planilha contém a informação de volume financeiro necessária. Não são necessárias 51 capturas para esta amostra. A primeira reprodução independente produziu exatamente os valores `21,45` e `43,00` apresentados no Profit, após arredondamento. A auditoria continua aberta até confirmar o timestamp e reproduzir outras janelas.
 
 
-## 7. Duas janelas adicionais pré-calculadas para validação no Profit
+## 7. Amostras adicionais — recálculo e comparação com Profit
 
-As janelas abaixo foram calculadas independentemente a partir da mesma folha, usando 50 registos por janela e os 10 maiores valores. São **valores de referência ainda não comparados com a leitura do Profit**. Os horários identificam o candle mais recente de cada janela.
+As janelas foram recalculadas diretamente sobre as 50 linhas correspondentes na planilha, mantendo a ordem temporal exportada (mais recente para mais antiga), usando os 10 maiores volumes e os 10 maiores deslocamentos absolutos entre fechamentos consecutivos.
 
 ### Amostra B — 11/06/2026 15:32
 
-| Métrica | Resultado independente |
+| Métrica | Resultado independente corrigido |
 |---|---:|
-| Volume financeiro — concentração dos 10 maiores | 21,23% |
-| Deslocamento — concentração dos 10 maiores | 46,41% |
+| Concentração do volume | 21,2287658% → **21,23%** |
+| Concentração do deslocamento | 46,4093953% → **46,41%** |
 | Soma do volume nos 50 candles | 371.584.483.198,72 |
 | Soma do volume nos 10 maiores | 78.882.799.536,52 |
 | Soma dos 50 deslocamentos | 7.846,45 pontos |
 | Soma dos 10 maiores deslocamentos | 3.641,49 pontos |
 
+O utilizador enviou o resumo do candle 11/06/2026 15:32:47, com 60.000 negócios, fechamento 181.447, volume financeiro exibido 7,70B e amplitude 244. O resumo identifica o candle, mas não mostra os valores dos plots PARETO_FLOW. **Comparação dos plots no Profit ainda pendente.**
+
 ### Amostra C — 23/09/2026 13:13
 
-| Métrica | Resultado independente |
+| Métrica | Resultado independente recalculado |
 |---|---:|
-| Volume financeiro — concentração dos 10 maiores | 21,84% |
-| Deslocamento — concentração dos 10 maiores | 37,84% |
+| Concentração do volume | 21,8403322% → **21,84%** |
+| Concentração do deslocamento | 37,8356174% → **37,84%** |
 | Soma do volume nos 50 candles | 374.405.204.072,88 |
 | Soma do volume nos 10 maiores | 81.771.340.372,84 |
 | Soma dos 50 deslocamentos | 12.366,76 pontos |
 | Soma dos 10 maiores deslocamentos | 4.679,04 pontos |
 
-**Procedimento no Profit:** localizar cada candle pelo horário indicado, selecionar a barra e comparar os dois valores do PARETO_FLOW com os resultados acima, arredondados a duas casas. Confirmar que o gráfico é o mesmo tipo de série temporal da planilha e que os dados históricos correspondem ao mesmo contrato/sessão.
+O utilizador enviou o resumo do candle 23/09/2026 13:13:43, com 60.000 negócios, fechamento 192.485, volume financeiro exibido 7,60B e amplitude 393. A captura do gráfico WINFUT 60.000 negócios, com a barra de 23/09/2026 13:13 selecionada, mostra o cabeçalho `PARETO_FLOW [50 20] 21,84 37,84`.
 
-**Estado das amostras B e C:** os candles-alvo foram identificados nas capturas do Profit; os valores dos plots PARETO_FLOW ainda precisam ser lidos na barra selecionada para concluir a comparação.
+**Resultado da amostra C:** reconciliação numérica coincidente nos dois plots após arredondamento a duas casas decimais. O cálculo independente é 21,8403322% e 37,8356174%; o Profit exibe 21,84 e 37,84.
 
-### Confirmação visual dos candles-alvo
+### Correção de auditoria
 
-O utilizador enviou duas capturas corretas do resumo dos candles, ambas com 60.000 negócios:
+Uma versão anterior deste documento registava incorretamente 47,50% para o deslocamento da amostra B e 37,95% para a amostra C, devido a somas totais de deslocamento incorretas. Esses números foram substituídos pelos recálculos acima e não devem ser usados.
 
-**Amostra B — 11/06/2026 15:32:47**
-| Campo | Valor |
-|---|---:|
-| Abertura | 181.277 |
-| Máxima | 181.500 |
-| Mínima | 181.256 |
-| Fechamento | 181.447 |
-| Volume financeiro | 7,70B |
-| Negócios | 60.000 |
-| Contratos negociados | 212,25k |
-| Variação | 170,11 pts (0,09%) |
-| Amplitude | 244 |
+A amostra A (27/11/2026 18:05) e a amostra C (23/09/2026 13:13) têm reconciliação numérica e temporal confirmada. A amostra B está identificada, mas aguarda a captura do gráfico com os valores do PARETO_FLOW na barra correspondente.
 
-**Amostra C — 23/09/2026 13:13:43**
-| Campo | Valor |
-|---|---:|
-| Abertura | 192.168 |
-| Máxima | 192.546 |
-| Mínima | 192.153 |
-| Fechamento | 192.485 |
-| Volume financeiro | 7,60B |
-| Negócios | 60.000 |
-| Contratos negociados | 197,59k |
-| Variação | 316,70 pts (0,16%) |
-| Amplitude | 393 |
+## 8. Próximos passos
 
-As duas capturas confirmam que os candles selecionados pertencem a gráficos de 60.000 negócios, alinhados com a granularidade de WINFUT usada no protocolo. Os valores de referência independentes continuam sendo B: 21,23% / 47,50%; C: 21,84% / 37,95%. As capturas fornecidas são resumos dos candles e não exibem os dois valores do PARETO_FLOW; portanto, a comparação final ainda depende da leitura do cabeçalho do indicador na mesma barra selecionada.
+1. [x] Reconciliar a amostra A em WINFUT.
+2. [x] Reconciliar a amostra C em WINFUT.
+3. [ ] Obter a leitura dos dois plots na amostra B e comparar com 21,23% / 46,41%.
+4. [ ] Repetir a reconciliação em WDOFUT.
+5. [ ] Executar os casos funcionais controlados T1–T7.
+6. [ ] Só então considerar a validação matemática multijanela concluída.
 
-
-## 8. Ajuste da amostra B — horário efetivamente localizado no Profit
-
-Em 28/11/2026, o utilizador enviou o resumo do candle mais próximo do horário de referência inicialmente calculado como 11/06/2026 15:32.
-
-Dados visíveis no resumo do Profit:
-
-| Campo | Valor |
-|---|---:|
-| Timestamp | 11/06/2026 15:31:26 |
-| Abertura | 5.315,88 |
-| Máxima | 5.320,02 |
-| Mínima | 5.314,85 |
-| Fechamento | 5.316,92 |
-| Volume financeiro exibido | 872,89 milhões |
-| Negócios | 5.000 |
-| Contratos negociados | 16,42 mil |
-| Amplitude | 5,17 pontos |
-
-**Importante:** a captura comprova o resumo do candle, mas não mostra os valores dos plots PARETO_FLOW. O timestamp efetivo é 15:31:26, não 15:32. A comparação de referência B fica suspensa até selecionar a mesma barra na exportação e obter os dois valores do indicador no Profit. Não usar os valores esperados originalmente calculados para 15:32 como se fossem da barra 15:31:26.
-
-Também fica registado que a captura identifica 5.000 negócios; confirmar que o gráfico utilizado para esta amostra corresponde à série de 60.000 negócios prevista no protocolo antes de a aceitar como amostra equivalente.
+**Estado geral:** duas janelas WINFUT reconciliadas; uma janela WINFUT pendente; WDOFUT pendente de reconciliação matemática.
