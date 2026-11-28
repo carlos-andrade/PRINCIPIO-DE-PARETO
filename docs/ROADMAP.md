@@ -39,6 +39,7 @@
 - [ ] Modelos de análise
 - [ ] Auditoria das referências, cálculos e conclusões
 - [x] Criar protótipo NTSL temporal experimental do Pareto Flow
+- [x] Elaborar manual técnico HTML/CSS do PARETO FLOW V1 e indexá-lo no README
 - [x] Criar diretório exclusivo `NTSL/` e organizar o fonte em `NTSL/INDICADORES/`
 - [x] Corrigir inconsistências estáticas identificadas no protótipo
 - [x] Criar roteiro de validação e casos de teste
