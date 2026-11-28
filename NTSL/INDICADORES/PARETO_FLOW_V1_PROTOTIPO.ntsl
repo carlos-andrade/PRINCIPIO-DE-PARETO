@@ -1,0 +1,96 @@
+// ============================================================================
+// PROJETO : PRINCIPIO DE PARETO
+// MODULO  : PARETO FLOW V1 — PROTOTIPO TEMPORAL
+// TIPO    : INDICADOR
+// LINGUAGEM: NTSL 4.4
+// PLATAFORMA: PROFIT ONE (ALVO; COMPILACAO AINDA NAO VERIFICADA)
+// MERCADOS: WINFUT e WDOFUT — aplicar separadamente em cada grafico
+// VERSAO  : 1.0.1
+// ESTADO  : EXPERIMENTAL
+//
+// PLOT 1: participacao do volume financeiro dos candles do grupo superior.
+// PLOT 2: participacao do deslocamento absoluto dos candles do grupo superior.
+//
+// LIMITACOES:
+// - Analise temporal por candles; nao calcula concentracao por nivel de preco.
+// - CorteSuperiorPct e parametro de analise; nao presume relacao 80/20.
+// - Volume e volume financeiro; Quantity representa contratos negociados.
+// - Nao utiliza agressao, book, participantes ou dados intrabar.
+// - Nao identifica absorcao institucional e nao envia ordens.
+// - A compilacao e os resultados devem ser confirmados no Profit One.
+// ============================================================================
+
+input
+  Janela(50);
+  CorteSuperiorPct(20);
+
+var
+  ValoresVolume : Array[200] Of Float;
+  Movimentos : Array[200] Of Float;
+  i, j, QtdTopo : Integer;
+  Temp : Float;
+  SomaVolume, SomaVolumeTopo : Float;
+  SomaMovimento, SomaMovimentoTopo : Float;
+  ConcentracaoVolume, ConcentracaoMovimento : Float;
+
+begin
+  ConcentracaoVolume := 0;
+  ConcentracaoMovimento := 0;
+  SomaVolume := 0;
+  SomaVolumeTopo := 0;
+  SomaMovimento := 0;
+  SomaMovimentoTopo := 0;
+
+  if (Janela >= 2) and (Janela <= 200) and
+     (CorteSuperiorPct > 0) and (CorteSuperiorPct <= 100) then
+  begin
+    // Carrega a janela: indice 0 = candle atual.
+    for i := 0 to Janela - 1 do
+    begin
+      ValoresVolume[i] := Volume[i];
+      Movimentos[i] := Abs(Close[i] - Close[i + 1]);
+      SomaVolume := SomaVolume + ValoresVolume[i];
+      SomaMovimento := SomaMovimento + Movimentos[i];
+    end;
+
+    // Ordena o volume financeiro em ordem decrescente.
+    for i := 0 to Janela - 2 do
+      for j := 0 to Janela - i - 2 do
+        if ValoresVolume[j] < ValoresVolume[j + 1] then
+        begin
+          Temp := ValoresVolume[j];
+          ValoresVolume[j] := ValoresVolume[j + 1];
+          ValoresVolume[j + 1] := Temp;
+        end;
+
+    // Ordena os deslocamentos absolutos em ordem decrescente.
+    for i := 0 to Janela - 2 do
+      for j := 0 to Janela - i - 2 do
+        if Movimentos[j] < Movimentos[j + 1] then
+        begin
+          Temp := Movimentos[j];
+          Movimentos[j] := Movimentos[j + 1];
+          Movimentos[j + 1] := Temp;
+        end;
+
+    QtdTopo := Round(Janela * CorteSuperiorPct / 100);
+
+    if QtdTopo < 1 then
+      QtdTopo := 1;
+
+    for i := 0 to QtdTopo - 1 do
+    begin
+      SomaVolumeTopo := SomaVolumeTopo + ValoresVolume[i];
+      SomaMovimentoTopo := SomaMovimentoTopo + Movimentos[i];
+    end;
+
+    if SomaVolume > 0 then
+      ConcentracaoVolume := 100 * SomaVolumeTopo / SomaVolume;
+
+    if SomaMovimento > 0 then
+      ConcentracaoMovimento := 100 * SomaMovimentoTopo / SomaMovimento;
+  end;
+
+  Plot(ConcentracaoVolume);
+  Plot2(ConcentracaoMovimento);
+end;
