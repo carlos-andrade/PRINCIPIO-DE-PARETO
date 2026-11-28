@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Manual técnico do indicador PARETO FLOW V1 para Profit One e NTSL 4.4.">
+<meta name="author" content="Projeto PRINCÍPIO DE PARETO">
+<meta name="theme-color" content="#101827">
+<title>Manual Técnico | PARETO FLOW V1</title>
+<style>
+:root{--bg:#f3f6fa;--paper:#fff;--ink:#172235;--muted:#58677c;--line:#dce3ec;--navy:#101827;--blue:#2457d6;--cyan:#0c8da6;--green:#147d55;--amber:#a96509;--red:#b63a3a;--soft-blue:#edf3ff;--soft-cyan:#eaf8fa;--soft-amber:#fff6e8;--soft-red:#fff0f0;--shadow:0 12px 32px rgba(16,24,39,.07);--radius:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:26px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+code{background:#eef2f7;padding:.12rem .34rem;border-radius:5px;font-size:.91em}
+.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+.hero{background:linear-gradient(130deg,#101827 0%,#172b49 65%,#124b62 100%);color:#fff;padding:64px 0 54px}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:800;color:#8ed8e4}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;letter-spacing:-.055em;margin:16px 0}
+.hero h1 span{color:#77d2df}
+.hero .lead{max-width:790px;color:#d8e3ef;font-size:1.16rem}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.pill{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);border-radius:999px;padding:6px 12px;font-size:.83rem;color:#f4f8fc}
+.hero-note{margin-top:30px;padding:16px 18px;border-left:4px solid #72d0dd;background:rgba(255,255,255,.08);border-radius:0 10px 10px 0;max-width:900px;color:#e9f5fa}
+.layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:30px;align-items:start;margin:34px auto 70px}
+.sidebar{position:sticky;top:18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);max-height:calc(100vh - 36px);overflow:auto}
+.sidebar strong{display:block;margin-bottom:12px;font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.sidebar a{display:block;color:#35445a;font-size:.9rem;padding:6px 8px;border-radius:7px}
+.sidebar a:hover{background:var(--soft-blue);text-decoration:none;color:var(--blue)}
+main{min-width:0}
+section{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,4vw,38px);margin-bottom:22px;box-shadow:var(--shadow)}
+h2{font-size:1.75rem;letter-spacing:-.035em;line-height:1.2;margin:0 0 18px}
+h3{font-size:1.15rem;line-height:1.3;margin:28px 0 10px}
+h4{font-size:1rem;margin:20px 0 8px}
+p{margin:10px 0 14px}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.callout{padding:16px 18px;border-radius:10px;margin:18px 0;border-left:4px solid var(--blue);background:var(--soft-blue)}
+.callout.warning{border-color:var(--amber);background:var(--soft-amber)}
+.callout.danger{border-color:var(--red);background:var(--soft-red)}
+.callout.success{border-color:var(--green);background:#edf8f2}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:17px;background:#fff}
+.card b{display:block;font-size:1.25rem;letter-spacing:-.02em}
+.card span{display:block;color:var(--muted);font-size:.88rem}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.93rem}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f3f6fa;color:#34445b;font-weight:750}
+tr:last-child td{border-bottom:0}
+.formula{background:#111d2e;color:#f0f5fb;padding:18px;border-radius:11px;overflow-x:auto;margin:14px 0}
+.formula code{background:transparent;color:#a9e4ed;font-size:1rem;white-space:pre-wrap}
+.diagram{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0}
+.step{background:var(--soft-blue);border:1px solid #d7e4ff;border-radius:10px;padding:12px 9px;text-align:center;font-size:.84rem;font-weight:700}
+.step em{display:block;font-style:normal;font-size:1.3rem;color:var(--blue);margin-bottom:5px}
+.chart{display:flex;align-items:end;gap:9px;height:190px;padding:18px 14px 0;border-bottom:2px solid #aeb9c8;background:linear-gradient(#fff,#f8fafd);border-radius:10px 10px 0 0}
+.bar{flex:1;min-width:18px;border-radius:6px 6px 0 0;background:#9cb6ee;position:relative}
+.bar.top{background:linear-gradient(#1d68d9,#3d91de)}
+.bar:after{content:attr(data-v);position:absolute;top:-25px;left:50%;transform:translateX(-50%);font-size:.7rem;color:var(--muted);white-space:nowrap}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin:12px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:#9cb6ee}
+.dot.blue{background:#1d68d9}
+pre{white-space:pre;overflow:auto;background:#111d2e;color:#e6edf7;border-radius:12px;padding:20px;font-size:.82rem;line-height:1.6}
+ul,ol{padding-left:23px}
+li{margin:6px 0}
+.kpi{font-size:2rem;font-weight:850;letter-spacing:-.04em;color:var(--blue)}
+.status{font-weight:800;color:var(--amber)}
+footer{background:var(--navy);color:#cbd6e4;padding:32px 0;font-size:.88rem}
+footer a{color:#8ed8e4}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.sidebar nav{columns:2}.diagram{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.wrap{width:min(100% - 22px,1180px)}.hero{padding:46px 0 38px}.grid{grid-template-columns:1fr}.sidebar nav{columns:1}section{padding:20px}.diagram{grid-template-columns:1fr 1fr}table{display:block;overflow-x:auto;white-space:normal}}
+@media print{body{background:#fff;font-size:11pt}.hero{padding:25px 0;background:#fff;color:#111;border-bottom:2px solid #111}.hero .lead,.hero-note{color:#333}.pill{color:#222;border-color:#aaa}.layout{display:block;margin:20px auto}.sidebar{display:none}section{box-shadow:none;break-inside:avoid;border:0;padding:18px 0}.hero h1 span{color:#111}footer{background:#fff;color:#333;border-top:1px solid #aaa}.callout,.formula,pre{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:#111;text-decoration:underline}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div class="eyebrow">PRINCÍPIO DE PARETO · DOCUMENTAÇÃO TÉCNICA</div>
+  <h1>PARETO <span>FLOW</span></h1>
+  <p class="lead">Manual de utilização, interpretação matemática, configuração e validação do indicador temporal experimental para Profit One / NTSL 4.4.</p>
+  <div class="meta">
+   <span class="pill">Versão do indicador: 1.0.1</span><span class="pill">Manual: V1.0</span><span class="pill">WINFUT · WDOFUT</span><span class="pill">Branch: main</span>
+  </div>
+  <div class="hero-note"><strong>Propósito:</strong> medir a concentração relativa do volume financeiro e do deslocamento absoluto entre fechamentos numa janela móvel de candles. O indicador descreve a distribuição observada; não prevê, por si só, a direção seguinte do mercado.</div>
+ </div>
+</header>
+<div class="wrap layout">
+ <aside class="sidebar">
+  <strong>Navegação do manual</strong>
+  <nav>
+   <a href="#visao-geral">1. Visão geral</a>
+   <a href="#conceito">2. Conceito Pareto</a>
+   <a href="#arquitetura">3. Arquitetura</a>
+   <a href="#parametros">4. Parâmetros</a>
+   <a href="#matematica">5. Matemática</a>
+   <a href="#plots">6. Os dois plots</a>
+   <a href="#leitura">7. Leitura operacional</a>
+   <a href="#instalacao">8. Instalação</a>
+   <a href="#exemplo">9. Exemplo WINFUT</a>
+   <a href="#validacao">10. Validação</a>
+   <a href="#limites">11. Limitações</a>
+   <a href="#evolucao">12. Evolução</a>
+   <a href="#glossario">13. Glossário</a>
+   <a href="#referencias">14. Referências</a>
+  </nav>
+ </aside>
+ <main>
+  <section id="visao-geral">
+   <h2>1. Visão geral do PARETO FLOW</h2>
+   <p>O PARETO FLOW é um indicador de análise quantitativa inspirado no princípio de concentração associado a Vilfredo Pareto. A pergunta que orienta o projeto é simples: <strong>uma pequena parcela dos candles concentra uma parcela desproporcional da atividade financeira ou do deslocamento do preço?</strong></p>
+   <p>A V1 transforma essa pergunta em duas medidas independentes, calculadas numa janela móvel. O indicador não procura impor a relação clássica de 80/20. Ele mede a concentração que efetivamente aparece nos dados, para o corte escolhido pelo operador.</p>
+   <div class="grid">
+    <div class="card"><span>Plot 1</span><b>Concentração do volume</b><span>Participação dos candles com maior volume financeiro no total da janela.</span></div>
+    <div class="card"><span>Plot 2</span><b>Concentração do deslocamento</b><span>Participação dos maiores deslocamentos absolutos entre fechamentos consecutivos.</span></div>
+    <div class="card"><span>Plataforma</span><b>Profit One</b><span>Implementação em NTSL 4.4.</span></div>
+    <div class="card"><span>Mercados</span><b>WINFUT / WDOFUT</b><span>Aplicação separada em cada gráfico e instrumento.</span></div>
+   </div>
+   <div class="callout warning"><strong>Estado do produto:</strong> o protótipo compila e apresenta os dois plots nos mercados documentados. Três janelas WINFUT foram reconciliadas matematicamente. A reconciliação WDOFUT e os testes funcionais T1–T7 continuam pendentes. Portanto, a V1 permanece experimental.</div>
+  </section>
+
+  <section id="conceito">
+   <h2>2. O princípio de Pareto aplicado ao mercado</h2>
+   <p>O princípio de Pareto é frequentemente resumido pela regra 80/20: em determinados sistemas, uma fração relativamente pequena das causas pode estar associada a uma fração elevada dos efeitos. Essa relação é uma observação empírica possível, não uma lei universal.</p>
+   <p>No mercado, não se deve assumir que 20% dos candles responderão por 80% do volume ou do deslocamento. O comportamento precisa ser medido por instrumento, período gráfico, sessão e regime de mercado.</p>
+   <h3>O que o indicador procura descobrir?</h3>
+   <ul>
+    <li>Se o volume financeiro está distribuído de forma relativamente uniforme ou concentrado em poucos candles.</li>
+    <li>Se o deslocamento de preço está concentrado nos mesmos candles ou em um conjunto diferente.</li>
+    <li>Se a concentração de atividade e a concentração de deslocamento se alteram ao longo do tempo.</li>
+    <li>Se essas diferenças merecem investigação adicional com dados de negócios, agressão, volatilidade e contexto.</li>
+   </ul>
+   <div class="callout"><strong>Exemplo visual ilustrativo:</strong> numa janela de 50 candles, o corte de 20% seleciona os 10 maiores valores de cada métrica. As barras azuis representam os 10 maiores valores; as claras, os restantes 40. O gráfico abaixo é didático, não representa uma leitura real do mercado.</div>
+   <div class="chart" aria-label="Gráfico ilustrativo de concentração em 10 de 50 candles">
+    <div class="bar top" style="height:92%" data-v="1"></div><div class="bar top" style="height:82%" data-v="2"></div><div class="bar top" style="height:76%" data-v="3"></div><div class="bar top" style="height:68%" data-v="4"></div><div class="bar top" style="height:61%" data-v="5"></div><div class="bar top" style="height:54%" data-v="6"></div><div class="bar top" style="height:49%" data-v="7"></div><div class="bar top" style="height:42%" data-v="8"></div><div class="bar top" style="height:35%" data-v="9"></div><div class="bar top" style="height:30%" data-v="10"></div><div class="bar" style="height:22%"></div><div class="bar" style="height:19%"></div><div class="bar" style="height:17%"></div><div class="bar" style="height:15%"></div><div class="bar" style="height:13%"></div><div class="bar" style="height:11%"></div><div class="bar" style="height:9%"></div><div class="bar" style="height:7%"></div><div class="bar" style="height:5%"></div><div class="bar" style="height:4%"></div>
+   </div>
+   <div class="legend"><span><i class="dot blue"></i>10 maiores observações (grupo superior)</span><span><i class="dot"></i>Demais observações</span></div>
+  </section>
+
+  <section id="arquitetura">
+   <h2>3. Arquitetura funcional</h2>
+   <p>A arquitetura separa leitura de dados, formação da janela, cálculo estatístico e apresentação. Cada plot mantém seu próprio conjunto de valores e denominador.</p>
+   <div class="diagram">
+    <div class="step"><em>01</em>Séries do gráfico<br><small>Volume e Close</small></div>
+    <div class="step"><em>02</em>Janela móvel<br><small>N candles</small></div>
+    <div class="step"><em>03</em>Ordenação<br><small>Maior para menor</small></div>
+    <div class="step"><em>04</em>Concentração<br><small>Grupo superior</small></div>
+    <div class="step"><em>05</em>Apresentação<br><small>Plot e Plot2</small></div>
+   </div>
+   <h3>Componentes e estado</h3>
+   <table>
+    <thead><tr><th>Componente</th><th>Responsabilidade</th><th>Estado</th></tr></thead>
+    <tbody>
+     <tr><td>Adaptador NTSL</td><td>Ler séries nativas do gráfico no Profit.</td><td>Parcial</td></tr>
+     <tr><td>Motor temporal</td><td>Construir janela móvel de candles.</td><td>Protótipo experimental</td></tr>
+     <tr><td>Motor Pareto</td><td>Ordenar contribuições e calcular concentração.</td><td>Especificado / protótipo</td></tr>
+     <tr><td>Motor por preço</td><td>Agregar volume e quantidade por nível/faixa de preço.</td><td>Bloqueado por fonte/licença</td></tr>
+     <tr><td>Classificador de contexto</td><td>Interpretar regimes e gerar hipóteses.</td><td>Futuro</td></tr>
+     <tr><td>Camada visual</td><td>Apresentar duas séries independentes.</td><td>Protótipo</td></tr>
+     <tr><td>Validação</td><td>Testes controlados, replay e amostra fora do desenvolvimento.</td><td>Em andamento</td></tr>
+    </tbody>
+   </table>
+   <div class="callout"><strong>Separação de mercados:</strong> WINFUT e WDOFUT executam a mesma lógica em instâncias independentes. Não se misturam automaticamente os volumes, denominadores ou escalas dos dois contratos.</div>
+  </section>
+
+  <section id="parametros">
+   <h2>4. Parâmetros e configuração</h2>
+   <table>
+    <thead><tr><th>Parâmetro</th><th>Padrão</th><th>Intervalo no código</th><th>Função</th></tr></thead>
+    <tbody>
+     <tr><td><code>Janela</code></td><td>50</td><td>2 a 200</td><td>Número de candles usados na observação.</td></tr>
+     <tr><td><code>CorteSuperiorPct</code></td><td>20</td><td>Maior que 0 até 100</td><td>Percentual da janela selecionado para o grupo superior.</td></tr>
+    </tbody>
+   </table>
+   <h3>Como interpretar o padrão [50 20]</h3>
+   <ul>
+    <li><strong>50:</strong> o motor observa 50 valores de volume e 50 deslocamentos.</li>
+    <li><strong>20:</strong> seleciona 20% da janela para cada ordenação.</li>
+    <li><strong>Resultado:</strong> 10 maiores volumes são usados no Plot 1; 10 maiores deslocamentos são usados no Plot 2.</li>
+   </ul>
+   <div class="callout warning">O código permite janelas até 200 candles, mas a configuração padrão documentada e auditada é 50/20. Alterar parâmetros modifica a população observada e o resultado; cada configuração precisa de nova validação.</div>
+   <h3>Tipo de gráfico</h3>
+   <p>O cálculo é feito sobre candles fornecidos pelo gráfico. Portanto, um candle temporal, um candle de 5.000 negócios e um candle de 60.000 negócios representam unidades de observação diferentes. Não compare diretamente os resultados sem identificar a agregação, o ativo, o vencimento e o período.</p>
+   <p>Há evidência de compilação/plotagem em WINFUT com gráfico de 60.000 negócios e em WDOZ26 com gráfico de 5.000 negócios. Isso não significa que essas granularidades sejam equivalentes.</p>
+  </section>
+
+  <section id="matematica">
+   <h2>5. Fundamentação matemática</h2>
+   <p>Considere uma janela com <em>n</em> observações válidas e uma contribuição não negativa <em>xᵢ</em> para cada observação. O indicador ordena as contribuições de forma decrescente.</p>
+   <h3>5.1. Quantidade selecionada</h3>
+   <div class="formula"><code>k = max(1, Round(n × q / 100))</code></div>
+   <p>Em que <em>q</em> é o parâmetro <code>CorteSuperiorPct</code>. Para n = 50 e q = 20, temos k = 10.</p>
+   <h3>5.2. Concentração do grupo superior</h3>
+   <div class="formula"><code>C(q) = 100 × (soma dos k maiores valores) / (soma de todos os n valores)</code></div>
+   <p>O resultado está entre 0% e 100%, desde que as contribuições sejam não negativas e o denominador seja positivo. Se a soma total for zero, o protótipo mantém a saída correspondente em zero.</p>
+   <h3>5.3. Volume financeiro</h3>
+   <div class="formula"><code>C_volume = 100 × Σ(k maiores volumes financeiros) / Σ(n volumes financeiros)</code></div>
+   <p>O cálculo usa a série <code>Volume</code> do gráfico. Na documentação NTSL 4.4, <code>Volume</code> e <code>Quantity</code> são séries distintas. O indicador atual utiliza volume financeiro; não deve ser descrito como quantidade de contratos.</p>
+   <h3>5.4. Deslocamento absoluto</h3>
+   <div class="formula"><code>dᵢ = Abs(Close[i-1] - Close[i])</code><code>C_movimento = 100 × Σ(k maiores dᵢ) / Σ(n deslocamentos)</code></div>
+   <p>O deslocamento é a diferença absoluta entre fechamentos consecutivos. Não é retorno percentual, amplitude máxima-mínima, lucro, volatilidade estatística nem movimento líquido direcional.</p>
+   <h3>5.5. Um detalhe de implementação que importa</h3>
+   <div class="callout warning">No protótipo atual, o laço usa <code>i = 1..Janela</code> e calcula <code>Abs(Close[i-1] - Close[i])</code>. Assim, para uma janela de 50 deslocamentos são consultados os fechamentos com offsets 0 até 50: são necessários 51 pontos de fechamento para formar 50 diferenças consecutivas. O manual de validação deve preservar esta definição até que uma alteração de código seja deliberadamente especificada e reconciliada.</div>
+   <h3>5.6. Ordenações independentes</h3>
+   <p>O código ordena o vetor de volume separadamente do vetor de deslocamento. Portanto, os 10 candles que mais contribuíram para o volume podem não ser os mesmos 10 que mais contribuíram para o deslocamento. O indicador compara duas distribuições, não procura um grupo comum.</p>
+   <h3>5.7. Empates e arredondamento</h3>
+   <p>Quando há valores iguais na fronteira do grupo superior, o algoritmo seleciona exatamente k posições após a ordenação. O valor numérico da concentração pode permanecer igual quando os empatados são intercambiados, mas a identidade individual dos candles não é apresentada pelo protótipo. O número de elementos selecionados depende de <code>Round</code> na NTSL.</p>
+  </section>
+
+  <section id="plots">
+   <h2>6. Como ler os dois plots</h2>
+   <h3>Plot 1 — concentração do volume financeiro</h3>
+   <p>Mostra qual percentual do volume financeiro total da janela está contido nos candles que possuem os maiores volumes financeiros. Exemplo: 24% significa que os 10 candles selecionados concentram 24% do volume financeiro dos 50 candles considerados.</p>
+   <h3>Plot 2 — concentração do deslocamento absoluto</h3>
+   <p>Mostra qual percentual da soma dos deslocamentos absolutos entre fechamentos está contido nos 10 maiores deslocamentos. Exemplo: 42% significa que os 10 maiores deslocamentos representam 42% da soma dos 50 deslocamentos.</p>
+   <table>
+    <thead><tr><th>Comportamento observado</th><th>Leitura descritiva</th><th>O que não se pode concluir</th></tr></thead>
+    <tbody>
+     <tr><td>Plot 1 alto; Plot 2 baixo</td><td>Volume concentrado em poucos candles; deslocamento mais distribuído.</td><td>Não prova absorção ou defesa institucional.</td></tr>
+     <tr><td>Plot 1 baixo; Plot 2 alto</td><td>Atividade relativamente distribuída; deslocamento concentrado em poucos candles.</td><td>Não prova rompimento sustentável ou tendência.</td></tr>
+     <tr><td>Ambos altos</td><td>Atividade e deslocamento concentrados em subconjuntos da janela.</td><td>Não prova que os mesmos candles compõem os dois grupos.</td></tr>
+     <tr><td>Ambos baixos</td><td>Contribuições relativamente menos concentradas para o corte escolhido.</td><td>Não significa ausência de oportunidade ou equilíbrio.</td></tr>
+    </tbody>
+   </table>
+   <div class="callout danger"><strong>Não transforme uma diferença entre plots num sinal automático.</strong> Os percentuais dependem do corte, da janela, da escala do gráfico e do regime. A leitura é descritiva e deve ser combinada com contexto independente antes de qualquer hipótese operacional.</div>
+  </section>
+
+  <section id="leitura">
+   <h2>7. Leitura contextual e hipóteses de mercado</h2>
+   <p>O indicador pode ajudar a localizar janelas em que a atividade e o deslocamento apresentam distribuições diferentes. Isso cria hipóteses para investigar, não diagnósticos definitivos.</p>
+   <h3>Hipótese A — atividade concentrada sem deslocamento proporcional</h3>
+   <p>Uma concentração elevada de volume acompanhada por concentração menor de deslocamento pode ser compatível com negociação intensa sem deslocamento proporcional. Entre as explicações possíveis estão equilíbrio entre compradores e vendedores, liquidez disponível, absorção, spread, horário ou evento. O indicador isolado não distingue essas causas.</p>
+   <h3>Hipótese B — deslocamento concentrado</h3>
+   <p>Uma concentração elevada de deslocamento pode indicar que poucos candles responderam por uma parte importante da variação absoluta na janela. É necessário investigar se ocorreu continuidade, reversão ou apenas um evento pontual.</p>
+   <h3>Hipótese C — mudança de regime</h3>
+   <p>Uma mudança persistente nas duas concentrações pode justificar análise de regime. A confirmação exige comparação com histórico, volatilidade, sessão, calendário económico e dados de fluxo adicionais.</p>
+   <h3>Dados complementares para pesquisa futura</h3>
+   <ul>
+    <li>Sequência de negócios e agressão compradora/vendedora, quando efetivamente disponível.</li>
+    <li>Volume por preço real, footprint ou dados equivalentes, com origem e limitações declaradas.</li>
+    <li>VWAP/TWAP, volatilidade e contexto de sessão, sem misturar unidades ou denominadores.</li>
+    <li>Calendário económico e eventos conhecidos, para identificar janelas contaminadas por notícias.</li>
+    <li>Desempenho posterior do preço em horizontes definidos antes do teste.</li>
+   </ul>
+  </section>
+
+  <section id="instalacao">
+   <h2>8. Instalação no Profit One</h2>
+   <ol>
+    <li>Abrir o Profit One e aceder ao Editor de Estratégias.</li>
+    <li>Criar um novo indicador, não uma estratégia de execução.</li>
+    <li>Copiar o conteúdo do fonte <code>NTSL/INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl</code>.</li>
+    <li>Guardar o indicador com o nome <code>PARETO_FLOW_V1_PROTOTIPO</code> ou nome de identificação equivalente.</li>
+    <li>Compilar e verificar se não existem erros.</li>
+    <li>Adicionar o indicador ao gráfico do ativo pretendido.</li>
+    <li>Confirmar os dois plots e os parâmetros apresentados no cabeçalho.</li>
+    <li>Repetir separadamente para WINFUT e WDOFUT.</li>
+   </ol>
+   <div class="callout warning">A compilação e a renderização foram confirmadas pelo utilizador. Este manual não substitui a verificação na instalação local, nem afirma que o indicador passou todos os testes funcionais.</div>
+   <h3>Configuração inicial recomendada para reprodução</h3>
+   <table>
+    <thead><tr><th>Campo</th><th>Configuração de referência</th></tr></thead>
+    <tbody>
+     <tr><td>Indicador</td><td>PARETO_FLOW V1 — protótipo temporal</td></tr>
+     <tr><td>Janela</td><td>50</td></tr>
+     <tr><td>Corte superior</td><td>20</td></tr>
+     <tr><td>Ativo</td><td>Identificar contrato e vencimento efetivos</td></tr>
+     <tr><td>Gráfico</td><td>Registar tipo e agregação exatos</td></tr>
+     <tr><td>Feed / sessão</td><td>Registar origem, sessão e fuso horário</td></tr>
+    </tbody>
+   </table>
+  </section>
+
+  <section id="exemplo">
+   <h2>9. Exemplo auditado — WINFUT</h2>
+   <p>O repositório contém três janelas WINFUT em que os cálculos independentes coincidiram com os valores visíveis no Profit, após arredondamento a duas casas decimais.</p>
+   <table>
+    <thead><tr><th>Amostra</th><th>Referência</th><th>Volume</th><th>Deslocamento</th><th>Resultado</th></tr></thead>
+    <tbody>
+     <tr><td>A</td><td>27/11/2026 18:05</td><td>21,45%</td><td>43,00%</td><td><strong>Coincidente</strong></td></tr>
+     <tr><td>B</td><td>11/06/2026 15:32</td><td>21,23%</td><td>46,41%</td><td><strong>Coincidente</strong></td></tr>
+     <tr><td>C</td><td>23/09/2026 13:13</td><td>21,84%</td><td>37,84%</td><td><strong>Coincidente</strong></td></tr>
+    </tbody>
+   </table>
+   <h3>Interpretação da amostra A</h3>
+   <div class="grid">
+    <div class="card"><span>Concentração do volume</span><div class="kpi">21,45%</div><span>10 maiores volumes / volume total da janela</span></div>
+    <div class="card"><span>Concentração do deslocamento</span><div class="kpi">43,00%</div><span>10 maiores deslocamentos / deslocamento total</span></div>
+   </div>
+   <p>Na amostra A, os 10 candles selecionados concentram 21,45% do volume financeiro, enquanto os 10 maiores deslocamentos representam 43,00% da soma dos deslocamentos absolutos. Isso descreve maior concentração relativa do deslocamento do que do volume, para aquela janela e aquele corte. Não demonstra causalidade nem prevê a próxima direção.</p>
+   <div class="callout success"><strong>Conclusão limitada:</strong> três amostras WINFUT reconciliadas. Essa evidência sustenta a reprodução matemática nessas janelas específicas, não a validação universal do indicador ou sua rentabilidade.</div>
+   <h3>Referências WDOFUT preparadas</h3>
+   <p>O repositório contém três valores de referência calculados independentemente a partir da planilha WDOFUT. Ainda falta localizar e conferir as mesmas barras no Profit, com a mesma agregação e os dois plots visíveis.</p>
+   <table>
+    <thead><tr><th>Amostra</th><th>Data/hora</th><th>Volume ref.</th><th>Deslocamento ref.</th></tr></thead>
+    <tbody>
+     <tr><td>A</td><td>27/11/2026 18:02</td><td>25,57%</td><td>42,32%</td></tr>
+     <tr><td>B</td><td>23/09/2026 13:10</td><td>23,57%</td><td>35,66%</td></tr>
+     <tr><td>C</td><td>11/06/2026 15:31</td><td>23,72%</td><td>45,27%</td></tr>
+    </tbody>
+   </table>
+   <p class="small muted">Os valores WDOFUT acima são referências da planilha e não leituras confirmadas no Profit. A auditoria regista timestamps repetidos noutros pontos da folha; por isso, a conferência deve incluir fechamento e volume financeiro, não apenas a hora.</p>
+  </section>
+
+  <section id="validacao">
+   <h2>10. Plano de validação e critérios de aceitação</h2>
+   <p>O processo de validação separa compilação, reprodução matemática, testes funcionais e validação de mercado. A aprovação numa etapa não autoriza marcar as etapas seguintes como concluídas.</p>
+   <h3>10.1. Testes funcionais T1–T7</h3>
+   <table>
+    <thead><tr><th>Teste</th><th>Condição</th><th>Resultado esperado</th><th>Estado</th></tr></thead>
+    <tbody>
+     <tr><td>T1</td><td>Janela 50; corte 20</td><td>Grupo superior com 10 observações.</td><td class="status">Pendente</td></tr>
+     <tr><td>T2</td><td>Volume igual em todos os candles</td><td>Concentração próxima à fração selecionada, ressalvado arredondamento.</td><td class="status">Pendente</td></tr>
+     <tr><td>T3</td><td>Movimento igual em todos os candles</td><td>Concentração próxima à fração selecionada, ressalvado arredondamento.</td><td class="status">Pendente</td></tr>
+     <tr><td>T4</td><td>Soma do volume igual a zero</td><td>Plot 1 permanece em zero; sem divisão por zero.</td><td class="status">Pendente</td></tr>
+     <tr><td>T5</td><td>Soma do movimento igual a zero</td><td>Plot 2 permanece em zero; sem divisão por zero.</td><td class="status">Pendente</td></tr>
+     <tr><td>T6</td><td>Janela fora de 2–200</td><td>Os dois plots permanecem em zero.</td><td class="status">Pendente</td></tr>
+     <tr><td>T7</td><td>Corte fora de (0, 100]</td><td>Os dois plots permanecem em zero.</td><td class="status">Pendente</td></tr>
+    </tbody>
+   </table>
+   <h3>10.2. Procedimento de reconciliação</h3>
+   <ol>
+    <li>Fixar ativo, vencimento, feed, sessão, fuso, tipo de gráfico e agregação.</li>
+    <li>Identificar o candle por data/hora e confirmar também fechamento e volume.</li>
+    <li>Extrair os 50 valores de volume e os 51 fechamentos necessários para os 50 deslocamentos.</li>
+    <li>Ordenar as duas listas separadamente em ordem decrescente.</li>
+    <li>Somar os 10 maiores elementos de cada lista e dividir pela soma total da respetiva lista.</li>
+    <li>Comparar os resultados independentes com os dois plots do Profit após arredondamento a duas casas decimais.</li>
+    <li>Guardar planilha, captura, parâmetros, cálculo e resultado no histórico do projeto.</li>
+   </ol>
+   <h3>10.3. Critérios de aceitação</h3>
+   <ul>
+    <li>Compilação sem erros na versão de plataforma declarada.</li>
+    <li>Casos controlados T1–T7 executados e reconciliados.</li>
+    <li>Reprodução independente dos cálculos em WINFUT e WDOFUT.</li>
+    <li>Verificação em histórico e replay, com regras de sessão documentadas.</li>
+    <li>Ausência de look-ahead: cada cálculo deve usar somente dados disponíveis no instante analisado.</li>
+    <li>Testes fora da amostra de desenvolvimento, preservando resultados negativos.</li>
+   </ul>
+  </section>
+
+  <section id="limites">
+   <h2>11. Limitações técnicas e metodológicas</h2>
+   <h3>11.1. O que a V1 mede</h3>
+   <ul>
+    <li>Concentração temporal do volume financeiro numa janela móvel de candles.</li>
+    <li>Concentração temporal do deslocamento absoluto entre fechamentos consecutivos.</li>
+   </ul>
+   <h3>11.2. O que a V1 não mede</h3>
+   <ul>
+    <li>Volume-at-Price real ou distribuição exata dos negócios por nível de preço.</li>
+    <li>Agressão compradora/vendedora, delta, footprint ou identidade de participantes.</li>
+    <li>Absorção institucional, intenção de corretoras ou atuação de fundos.</li>
+    <li>Retorno líquido, lucro, risco, probabilidade de acerto ou expectativa matemática de uma estratégia.</li>
+    <li>Direção futura do mercado ou sinal de compra/venda.</li>
+   </ul>
+   <h3>11.3. Limitação do módulo por preço</h3>
+   <p>A especificação do projeto identifica que <code>VolumeAtPrice()</code> no manual NTSL 4.4 é restrita a modalidades específicas do Profit Ultra e de automação. A disponibilidade efetiva depende da licença e do contexto de execução. O módulo por preço não está implementado no protótipo Profit One.</p>
+   <div class="callout danger"><strong>Não confundir proxy com dado observado:</strong> distribuir volume de um candle entre preços com base em OHLC é uma estimativa. Não equivale a conhecer os negócios efetivamente executados em cada preço. Qualquer aproximação futura deve ser rotulada como proxy e ter a regra de alocação documentada.</div>
+   <h3>11.4. Riscos estatísticos</h3>
+   <ul>
+    <li>Janelas móveis sobrepostas produzem observações dependentes.</li>
+    <li>Escolher janela e corte após observar os resultados pode gerar overfitting.</li>
+    <li>Um evento isolado pode dominar a concentração de uma janela.</li>
+    <li>Diferenças de contrato, vencimento, liquidez, sessão e agregação impedem comparações descuidadas.</li>
+    <li>O volume financeiro e a quantidade negociada são grandezas diferentes.</li>
+   </ul>
+   <p>Antes de avaliar utilidade operacional, devem ser definidos horizontes de avaliação, custos, slippage, latência e critérios de comparação com uma referência simples.</p>
+  </section>
+
+  <section id="evolucao">
+   <h2>12. Roadmap técnico do PARETO FLOW</h2>
+   <table>
+    <thead><tr><th>Etapa</th><th>Entrega</th><th>Estado</th></tr></thead>
+    <tbody>
+     <tr><td>V1 — motor temporal</td><td>Dois plots de concentração por candle.</td><td>Protótipo compilado; validação parcial</td></tr>
+     <tr><td>Validação WINFUT</td><td>Três janelas reconciliadas no Profit.</td><td>Concluída para as amostras documentadas</td></tr>
+     <tr><td>Validação WDOFUT</td><td>Comparar três referências com Profit.</td><td>Pendente</td></tr>
+     <tr><td>Testes funcionais</td><td>Executar e reconciliar T1–T7.</td><td>Pendente</td></tr>
+     <tr><td>Histórico e replay</td><td>Testar estabilidade e consistência temporal.</td><td>Pendente</td></tr>
+     <tr><td>Concentração por preço</td><td>Fonte compatível de negócios/volume por preço.</td><td>Bloqueado por dados/licença</td></tr>
+     <tr><td>Eficiência de deslocamento</td><td>Normalização explícita e testes próprios.</td><td>Especificado; não implementado</td></tr>
+     <tr><td>Classificação de contexto</td><td>Hipóteses condicionais após validação.</td><td>Futuro</td></tr>
+    </tbody>
+   </table>
+   <div class="callout success"><strong>Regra de evolução:</strong> preservar o motor matemático validado, versionar alterações sequencialmente e não promover hipótese a sinal operacional sem evidência fora da amostra.</div>
+  </section>
+
+  <section id="glossario">
+   <h2>13. Glossário</h2>
+   <table>
+    <thead><tr><th>Termo</th><th>Definição neste projeto</th></tr></thead>
+    <tbody>
+     <tr><td>Atividade</td><td>Grandeza negociada observada; nesta V1, volume financeiro por candle.</td></tr>
+     <tr><td>Quantity</td><td>Quantidade negociada, em contratos ou unidades, conforme o ativo.</td></tr>
+     <tr><td>Concentração</td><td>Parcela do total atribuída às maiores contribuições ordenadas.</td></tr>
+     <tr><td>Corte superior</td><td>Percentual de observações selecionadas após ordenação decrescente.</td></tr>
+     <tr><td>Deslocamento absoluto</td><td>Valor absoluto da diferença entre dois fechamentos consecutivos.</td></tr>
+     <tr><td>Janela móvel</td><td>Conjunto de observações que avança à medida que novos candles são processados.</td></tr>
+     <tr><td>Proxy</td><td>Estimativa indireta que não observa diretamente a grandeza pretendida.</td></tr>
+     <tr><td>Look-ahead</td><td>Uso indevido de informação que ainda não estaria disponível no instante analisado.</td></tr>
+     <tr><td>Reconciliação</td><td>Comparação independente do cálculo com o valor apresentado pela plataforma.</td></tr>
+    </tbody>
+   </table>
+  </section>
+
+  <section id="referencias">
+   <h2>14. Referências e artefactos oficiais</h2>
+   <p>Este manual foi elaborado a partir dos documentos e fontes existentes no repositório PRINCIPIO-DE-PARETO, branch <code>main</code>, e do Manual NTSL 4.4 fornecido ao projeto.</p>
+   <ul>
+    <li><a href="PARETO_FLOW_ESPECIFICACAO_TECNICA_V1.md">Especificação técnica PARETO FLOW V1</a></li>
+    <li><a href="PARETO_FLOW_ARQUITETURA_V1.md">Arquitetura PARETO FLOW V1</a></li>
+    <li><a href="../aplicacoes/PARETO_FLOW_MERCADO_FUTURO.md">Estudo aplicado ao mercado futuro</a></li>
+    <li><a href="../NTSL/INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl">Fonte NTSL do protótipo</a></li>
+    <li><a href="../NTSL/TESTES/ROTEIRO_VALIDACAO_PARETO_FLOW_V1.md">Roteiro de validação</a></li>
+    <li><a href="../NTSL/TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WINFUT.md">Auditoria matemática WINFUT</a></li>
+    <li><a href="../NTSL/TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WDOFUT.md">Auditoria matemática WDOFUT</a></li>
+    <li><a href="../ROADMAP.md">Roadmap do projeto</a></li>
+   </ul>
+   <h3>Manual NTSL 4.4</h3>
+   <p>Referência técnica interna: <em>Manual NTSL — Documentação Módulo Estratégias, versão 4.4, 03/08/2026</em>. Foram consideradas especialmente as secções sobre séries de dados, arrays, indexação de séries, controlo de fluxo e disponibilidade de funções de volume por preço.</p>
+   <hr>
+   <p><strong>Identificação documental:</strong> MANUAL_PARETO_FLOW_V1.html · Versão 1.0 · Idioma português brasileiro · Projeto PRINCÍPIO DE PARETO.</p>
+   <p class="small muted">Documento explicativo. Não constitui recomendação de investimento, promessa de rentabilidade ou autorização para automatizar ordens.</p>
+  </section>
+ </main>
+</div>
+<footer>
+ <div class="wrap">
+  <strong>PRINCÍPIO DE PARETO — PARETO FLOW</strong>
+  <p>Documentação técnica mantida no repositório oficial. Alterações devem preservar o histórico e a rastreabilidade na branch main.</p>
+  <p><a href="https://github.com/carlos-andrade/PRINCIPIO-DE-PARETO">Abrir repositório no GitHub</a></p>
+ </div>
+</footer>
+</body>
+</html>
