@@ -25,8 +25,8 @@ input
   CorteSuperiorPct(20);
 
 var
-  ValoresVolume : Array[200] Of Float;
-  Movimentos : Array[200] Of Float;
+  ValoresVolume : Array[1..200] Of Float;
+  Movimentos : Array[1..200] Of Float;
   i, j, QtdTopo : Integer;
   Temp : Float;
   SomaVolume, SomaVolumeTopo : Float;
