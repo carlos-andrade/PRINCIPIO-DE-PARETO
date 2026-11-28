@@ -9,13 +9,13 @@ Separar coleta, agregação, cálculo estatístico, interpretação e apresenta�
 | Componente | Responsabilidade | Estado |
 |---|---|---|
 | Adaptador NTSL | Ler séries do gráfico no Profit One | Parcial |
-| Motor temporal | Agregar candles numa janela móvel | Protótipo experimental |
+| Motor temporal | Agregar candles numa janela móvel | Protótipo experimental em `NTSL/INDICADORES/` |
 | Motor por preço | Agregar dados em níveis/faixas de preço | Bloqueado por disponibilidade de dados no Profit One |
 | Motor Pareto | Ordenar contribuições e calcular acumulados | Especificado; protótipo temporal |
 | Métricas de eficiência | Relacionar atividade e deslocamento | Especificado; não implementado |
 | Classificador de contexto | Gerar hipóteses de regime | Futuro, após validação |
 | Camada visual | Plotar séries independentes | Protótipo temporal |
-| Validação | Testes manuais, replay, amostra fora do treino | Pendente |
+| Validação | Testes manuais, replay, amostra fora do treino | Pendente; roteiro em `NTSL/TESTES/` |
 
 ## 3. Fluxo de dados
 
@@ -39,3 +39,7 @@ Agressão compradora/vendedora e volume por preço real não devem ser inferidos
 - Não usar dados futuros.
 - Identificar proxies e estimativas.
 - Não transformar visualização em ordem automática na V1.
+
+## 7. Organização do código
+
+Todos os fontes NTSL ficam no diretório exclusivo [`NTSL/`](../NTSL/README.md). O código do indicador Pareto Flow e seu roteiro de validação estão no inventário desse diretório. A pasta antiga `ferramentas/` não deve receber novos fontes NTSL.
