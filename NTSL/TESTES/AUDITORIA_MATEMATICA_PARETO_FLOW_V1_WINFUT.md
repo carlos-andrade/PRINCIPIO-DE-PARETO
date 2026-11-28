@@ -89,10 +89,10 @@ As janelas abaixo foram calculadas independentemente a partir da mesma folha, us
 | Métrica | Resultado independente |
 |---|---:|
 | Volume financeiro — concentração dos 10 maiores | 21,23% |
-| Deslocamento — concentração dos 10 maiores | 47,50% |
+| Deslocamento — concentração dos 10 maiores | 46,41% |
 | Soma do volume nos 50 candles | 371.584.483.198,72 |
 | Soma do volume nos 10 maiores | 78.882.799.536,52 |
-| Soma dos 50 deslocamentos | 7.665,71 pontos |
+| Soma dos 50 deslocamentos | 7.846,45 pontos |
 | Soma dos 10 maiores deslocamentos | 3.641,49 pontos |
 
 ### Amostra C — 23/09/2026 13:13
@@ -100,10 +100,10 @@ As janelas abaixo foram calculadas independentemente a partir da mesma folha, us
 | Métrica | Resultado independente |
 |---|---:|
 | Volume financeiro — concentração dos 10 maiores | 21,84% |
-| Deslocamento — concentração dos 10 maiores | 37,95% |
+| Deslocamento — concentração dos 10 maiores | 37,84% |
 | Soma do volume nos 50 candles | 374.405.204.072,88 |
 | Soma do volume nos 10 maiores | 81.771.340.372,84 |
-| Soma dos 50 deslocamentos | 12.331,01 pontos |
+| Soma dos 50 deslocamentos | 12.366,76 pontos |
 | Soma dos 10 maiores deslocamentos | 4.679,04 pontos |
 
 **Procedimento no Profit:** localizar cada candle pelo horário indicado, selecionar a barra e comparar os dois valores do PARETO_FLOW com os resultados acima, arredondados a duas casas. Confirmar que o gráfico é o mesmo tipo de série temporal da planilha e que os dados históricos correspondem ao mesmo contrato/sessão.
