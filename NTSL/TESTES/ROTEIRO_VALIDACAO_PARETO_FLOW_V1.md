@@ -4,7 +4,7 @@
 |---|---|
 | Componente | PARETO FLOW V1 |
 | Fonte | `../INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl` |
-| Estado | COMPILAÇÃO CONFIRMADA; VALIDAÇÃO FUNCIONAL PENDENTE |
+| Estado | COMPILAÇÃO CONFIRMADA; PRIMEIRA RECONCILIAÇÃO NUMÉRICA COINCIDENTE; VALIDAÇÃO MULTIJANELA PENDENTE |
 | Ambiente | Profit One / NTSL 4.4 |
 | Mercados com compilação evidenciada | WINFUT e WDOFUT |
 | Gráficos evidenciados | WINFUT 60.000 negócios; WDOZ26 5.000 negócios |
@@ -38,7 +38,9 @@
 - [x] Executar em gráfico WINFUT.
 - [x] Executar em gráfico WDOFUT e confirmar compilação/plotagem.
 - [ ] Confirmar que cada gráfico calcula apenas os seus próprios dados.
-- [ ] Comparar manualmente pelo menos três janelas com cálculo independente.
+- [x] Reproduzir independentemente uma janela WINFUT de 50 candles: 21,4487847% volume e 43,0017606% deslocamento, coincidentes com 21,45% e 43,00% visíveis na captura do Profit.
+- [ ] Confirmar timestamp da barra da captura contra a janela exportada.
+- [ ] Reconciliar pelo menos mais duas janelas com cálculo independente.
 - [ ] Repetir em replay e em dados históricos.
 - [ ] Registar diferenças, limitações e resultados.
 
@@ -53,7 +55,9 @@ Aprovar somente se:
 
 ## 5. Limitações e bloqueios remanescentes
 
-- A compilação e a renderização estão confirmadas em WINFUT e WDOFUT; a validação funcional ainda não.
+- A compilação e a renderização estão confirmadas em WINFUT e WDOFUT.
+- Uma janela da planilha WINFUT reproduziu os valores 21,45% e 43,00% visíveis na captura, após arredondamento; a identidade temporal da barra ainda precisa de confirmação.
+- A reconciliação multijanela e a validação funcional completa continuam pendentes.
 - Não existe evidência de backtest/replay.
 - O cálculo de deslocamento utiliza diferenças entre fechamentos consecutivos.
 - O cálculo é temporal e não equivale a Volume-at-Price.
