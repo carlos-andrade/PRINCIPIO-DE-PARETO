@@ -8,7 +8,7 @@
 | Branch de trabalho | main |
 | Fase atual | Fase 4 — Ferramentas e validação |
 | Estado geral | EM_CURSO |
-| Bloqueio principal | Validação matemática e funcional do código NTSL no Profit One |
+| Bloqueio principal | Confirmar timestamp e concluir reconciliação multijanela no Profit One |
 | Próximo marco | Reconciliar os casos de teste e validar em WINFUT/WDOFUT |
 
 ## Fase 0 — Fundação
@@ -43,6 +43,8 @@
 - [x] Corrigir inconsistências estáticas identificadas no protótipo
 - [x] Criar roteiro de validação e casos de teste
 - [x] Compilar o protótipo no Profit One e confirmar os dois plots no gráfico WINFUT
+- [x] Reproduzir independentemente uma janela WINFUT com coincidência dos dois plots após arredondamento
+- [ ] Confirmar timestamp da janela reconciliada e repetir em pelo menos mais duas janelas
 - [ ] Reconciliar os casos funcionais T1–T7
 - [ ] Validar em WINFUT e WDOFUT com dados históricos e replay
 - [ ] Implementar concentração por preço com fonte de dados compatível
@@ -51,6 +53,7 @@
 
 - Código NTSL: [PARETO_FLOW_V1_PROTOTIPO.ntsl](../NTSL/INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl)
 - Roteiro de validação: [ROTEIRO_VALIDACAO_PARETO_FLOW_V1.md](../NTSL/TESTES/ROTEIRO_VALIDACAO_PARETO_FLOW_V1.md)
+- Auditoria matemática WINFUT: [AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WINFUT.md](../NTSL/TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WINFUT.md)
 - Inventário NTSL: [NTSL/README.md](../NTSL/README.md)
 
 ## Regra de avanço
