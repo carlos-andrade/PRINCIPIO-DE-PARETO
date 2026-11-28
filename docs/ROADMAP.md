@@ -8,8 +8,8 @@
 | Branch de trabalho | main |
 | Fase atual | Fase 4 — Ferramentas e validação |
 | Estado geral | EM_CURSO |
-| Bloqueio principal | Compilação e validação do código NTSL no Profit One |
-| Próximo marco | Compilar o Pareto Flow V1 e reconciliar os casos de teste |
+| Bloqueio principal | Validação matemática e funcional do código NTSL no Profit One |
+| Próximo marco | Reconciliar os casos de teste e validar em WINFUT/WDOFUT |
 
 ## Fase 0 — Fundação
 - [x] Reconhecer o repositório e confirmar permissões
@@ -42,9 +42,10 @@
 - [x] Criar diretório exclusivo `NTSL/` e organizar o fonte em `NTSL/INDICADORES/`
 - [x] Corrigir inconsistências estáticas identificadas no protótipo
 - [x] Criar roteiro de validação e casos de teste
-- [ ] Compilar e validar o protótipo no Profit One
-- [ ] Implementar concentração por preço com fonte de dados compatível
+- [x] Compilar o protótipo no Profit One e confirmar os dois plots no gráfico WINFUT
+- [ ] Reconciliar os casos funcionais T1–T7
 - [ ] Validar em WINFUT e WDOFUT com dados históricos e replay
+- [ ] Implementar concentração por preço com fonte de dados compatível
 
 ## Evidências e referências
 
@@ -54,4 +55,4 @@
 
 ## Regra de avanço
 
-Não marcar uma tarefa como concluída sem artefacto verificável no repositório e revisão do conteúdo correspondente. A criação ou correção de código não equivale a compilação, teste ou validação. Código não compilado ou não testado deve permanecer identificado como experimental.
+Não marcar uma tarefa como concluída sem artefacto verificável no repositório e revisão do conteúdo correspondente. A compilação confirmada não equivale a teste funcional, backtest ou validação operacional. Código ainda não validado deve permanecer identificado como experimental.
