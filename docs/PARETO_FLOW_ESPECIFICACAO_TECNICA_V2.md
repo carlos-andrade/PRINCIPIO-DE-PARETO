@@ -4,7 +4,7 @@
 **Estado:** desenho e fonte experimental publicados; compilação e reconciliação no Profit One pendentes  
 **Plataforma-alvo:** Profit One / NTSL 4.4  
 **Mercados:** WINFUT e WDOFUT, em instâncias independentes  
-**Gráfico de referência do operador:** 60.000 negócios por candle
+**Referência observada:** WINFUT 60.000 negócios por candle; as configurações WDOFUT devem ser tratadas conforme o gráfico efetivamente utilizado (há evidência de configurações distintas).
 
 ## 1. Objetivo da evolução
 
@@ -21,7 +21,7 @@ Conforme o Manual NTSL 4.4, seção 4.2:
 - `Volume`: volume financeiro de cada candle;
 - `Quantity`: contratos negociados em cada candle.
 
-A função `Trades()`, seção 20.147, retorna o indicador Negócios. O operador utiliza gráficos de 60.000 negócios por candle. Nesse tipo de gráfico, a contagem de negócios é a regra de formação do candle e tende a ser constante (60.000), não sendo um discriminador útil para ordenar candles. Por isso, a V2 não adiciona concentração de `Trades()`; preserva a contagem fixa como característica da unidade de observação.
+A função `Trades()`, seção 20.147, retorna o indicador Negócios. No gráfico WINFUT de referência, o candle é formado por 60.000 negócios. Nesse tipo de gráfico, a contagem de negócios é a regra de formação do candle e tende a ser constante, não sendo um discriminador útil para ordenar candles. A mesma regra vale para qualquer gráfico configurado por quantidade fixa de negócios; a configuração deve ser confirmada separadamente para WDOFUT. Por isso, a V2 não adiciona concentração de `Trades()`; preserva a contagem como característica da unidade de observação.
 
 ## 3. Unidade e fórmulas
 
