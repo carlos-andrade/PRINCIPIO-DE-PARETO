@@ -1,0 +1,44 @@
+# Código NTSL
+
+| Campo | Valor |
+|---|---|
+| Projeto | PRINCÍPIO DE PARETO |
+| Componente | Código-fonte NTSL |
+| Estado | EM_DESENVOLVIMENTO |
+| Plataforma-alvo | Profit One / NTSL 4.4 |
+| Branch | main |
+
+## Objetivo
+
+Diretório exclusivo para fontes escritos em NTSL. Códigos de outras linguagens, documentação geral e artefactos compilados não devem ser armazenados aqui.
+
+## Organização
+
+- `INDICADORES/`: indicadores visuais e ferramentas de análise.
+- `ESTRATEGIAS/`: estratégias e regras operacionais NTSL.
+- `FUNCOES/`: componentes reutilizáveis NTSL.
+- `TESTES/`: roteiros, casos de teste e evidências de validação específicas dos fontes NTSL.
+
+## Regras de desenvolvimento
+
+1. Cada fonte deve declarar versão, plataforma, finalidade, estado e limitações no cabeçalho.
+2. Não declarar compilação ou backtest aprovado sem evidência obtida no Profit.
+3. Manter versões sequenciais e preservar histórico Git.
+4. Não converter indicador em estratégia operacional sem requisito e aprovação explícitos.
+5. Distinguir dados nativos, estimativas e proxies.
+6. Código experimental deve permanecer identificado como experimental.
+7. O desenvolvimento deve seguir o Manual NTSL fornecido ao projeto e as regras de governança aplicáveis.
+
+## Inventário
+
+| Fonte | Tipo | Estado |
+|---|---|---|
+| [PARETO_FLOW_V1_PROTOTIPO.ntsl](INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl) | Indicador temporal | EXPERIMENTAL — compilação pendente |
+
+## Critério de aceitação
+
+Um fonte só passa a `VALIDADO_NO_PROFIT` depois de:
+- compilar sem erros na versão declarada;
+- produzir valores coerentes em casos controlados;
+- ser testado em replay/histórico nos mercados previstos;
+- ter limitações e evidências registadas.
