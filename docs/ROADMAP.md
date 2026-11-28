@@ -8,7 +8,7 @@
 | Branch de trabalho | main |
 | Fase atual | Fase 4 — Ferramentas e validação |
 | Estado geral | EM_CURSO |
-| Bloqueio principal | Concluir a reconciliação matemática WDOFUT e os testes funcionais T1–T7 |
+| Bloqueio principal | Conferir no Profit as três amostras WDOFUT pré-calculadas e executar os testes funcionais T1–T7 |
 | Próximo marco | Reconciliar os casos de teste e validar em WINFUT/WDOFUT |
 
 ## Fase 0 — Fundação
@@ -46,7 +46,10 @@
 - [x] Reproduzir independentemente duas janelas WINFUT com coincidência dos dois plots após arredondamento
 - [x] Confirmar timestamp e reconciliar a amostra C WINFUT (23/09/2026 13:13)
 - [x] Reconciliar a amostra B WINFUT (11/06/2026 15:32): 21,23% / 46,41% coincidentes com Profit
-- [ ] Reconciliar mais uma janela e executar casos funcionais T1–T7
+- [x] Reconciliar três janelas WINFUT com cálculo independente e comparação no Profit
+- [x] Inspecionar planilha WDOFUT e calcular três janelas de referência
+- [ ] Conferir as três janelas WDOFUT no Profit: 27/11/2026 18:02; 23/09/2026 13:10; 11/06/2026 15:31
+- [ ] Executar casos funcionais T1–T7
 - [ ] Reconciliar os casos funcionais T1–T7
 - [ ] Validar em WINFUT e WDOFUT com dados históricos e replay
 - [ ] Implementar concentração por preço com fonte de dados compatível
@@ -56,6 +59,7 @@
 - Código NTSL: [PARETO_FLOW_V1_PROTOTIPO.ntsl](../NTSL/INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl)
 - Roteiro de validação: [ROTEIRO_VALIDACAO_PARETO_FLOW_V1.md](../NTSL/TESTES/ROTEIRO_VALIDACAO_PARETO_FLOW_V1.md)
 - Auditoria matemática WINFUT: [AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WINFUT.md](../NTSL/TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WINFUT.md)
+- Auditoria matemática WDOFUT: [AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WDOFUT.md](../NTSL/TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WDOFUT.md)
 - Inventário NTSL: [NTSL/README.md](../NTSL/README.md)
 
 ## Regra de avanço
