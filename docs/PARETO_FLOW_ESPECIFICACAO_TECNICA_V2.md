@@ -74,7 +74,12 @@ Divergência é uma observação estatística, não prova de absorção, intenç
 
 ## 7. Dados históricos e reconciliação
 
-As planilhas fornecidas têm OHLC e volume financeiro, mas não apresentam uma coluna histórica independente de quantidade de contratos por candle. A coluna 67 foi identificada como média móvel de 20 candles da coluna 68; não é `Quantity`. Portanto:
+As planilhas fornecidas têm OHLC e volume financeiro, mas não apresentam uma coluna histórica independente de quantidade de contratos por candle. A auditoria das duas planilhas confirmou:
+- coluna 66 e coluna 68: valores idênticos em todas as linhas; a coluna 68 é a referência oficial definida pelo operador;
+- coluna 67: média móvel simples de 20 observações da coluna 68, calculada na ordem temporal da exportação (mais recente para mais antigo); não é `Quantity`;
+- não existe coluna histórica independente de `Quantity` nos arquivos recebidos.
+
+Portanto:
 - V1 pode ser reconciliada com as planilhas para volume e deslocamento;
 - o novo Plot 2 (`Quantity`) exige comparação direta com a série nativa `Quantity` no Profit;
 - os prints do resumo do candle confirmam exemplos pontuais de negócios, contratos e volume, mas não substituem uma série histórica completa de Quantity;
