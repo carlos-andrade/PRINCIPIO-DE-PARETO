@@ -60,21 +60,20 @@ A captura de tela do utilizador mostra, no cabeçalho do PARETO_FLOW [50 20], os
 | Concentração do volume | 21,4487847% | 21,45% | 0,00 p.p. |
 | Concentração do deslocamento | 43,0017606% | 43,00% | 0,00 p.p. |
 
-**Resultado:** os dois valores calculados independentemente coincidem com os dois valores apresentados na captura do Profit, após arredondamento a duas casas decimais. É uma evidência forte de que as fórmulas e a fonte de volume exportada estão alinhadas para esta janela.
+**Resultado:** os dois valores calculados independentemente coincidem com os dois valores apresentados na captura do Profit, após arredondamento a duas casas decimais. O utilizador confirmou que a captura corresponde ao candle de 27/11/2026 às 18:05. Assim, a identidade temporal da amostra está confirmada pelo utilizador, além da coincidência numérica.
 
-## 4. Limitação importante — identidade da barra
+## 4. Identidade temporal da barra
 
-A coincidência numérica foi obtida na janela mais recente da planilha, terminada em 27/11/2026 às 18:05. A captura do gráfico que exibe `21,45` e `43,00` não permite ler com segurança o timestamp exato da barra selecionada nem confirmar inequivocamente que corresponde à mesma janela.
+O utilizador confirmou explicitamente que os valores `21,45` e `43,00` na captura do Profit correspondem ao candle de 27/11/2026 às 18:05, que encerra a janela usada na planilha.
 
-Portanto, esta auditoria regista uma **reconciliação numérica coincidente**, mas a ligação inequívoca entre o timestamp da janela da planilha e a barra da captura permanece pendente. Não declarar ainda validação integral do indicador.
+Portanto, a primeira amostra tem **reconciliação numérica e identidade temporal confirmadas**. Não declarar ainda validação integral do indicador.
 
 ## 5. Próximos testes
 
-1. Confirmar no Profit a data/hora da barra que apresenta 21,45 e 43,00.
-2. Confirmar se essa barra corresponde à janela terminada em 27/11/2026 18:05.
-3. Repetir a reconciliação em pelo menos mais duas janelas históricas, incluindo uma com forte concentração de movimento e outra com concentração de volume mais baixa.
-4. Repetir o procedimento em WDOFUT com a respetiva exportação.
-5. Só depois promover o estado de validação matemática.
+1. [x] Confirmar com o utilizador que a barra com 21,45 e 43,00 corresponde a 27/11/2026 18:05.
+2. Repetir a reconciliação em pelo menos mais duas janelas históricas, incluindo uma com forte concentração de movimento e outra com concentração de volume mais baixa.
+3. Repetir o procedimento em WDOFUT com a respetiva exportação.
+4. Só depois promover o estado de validação matemática.
 
 ## 6. Conclusão
 
