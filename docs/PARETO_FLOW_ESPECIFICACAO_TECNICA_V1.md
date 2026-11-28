@@ -141,7 +141,7 @@ Manual NTSL — Documentação Módulo Estratégias, versão 4.4, 03/08/2026, fo
 - seção 4.2: séries `Open`, `Close`, `High`, `Low`, `Quantity` e `Volume`;
 - seção 4.3: arrays;
 - seção 4.4: função `Asset` e limitações de múltiplos ativos;
-- seção 20.158: `VolumeAgent()`;
-- seção 20.158/20.159 conforme índice do PDF: `VolumeAtPrice()` e limitações de disponibilidade/histórico (confirmar numeração na edição local antes de citação editorial definitiva).
+- seção 20.157: `VolumeAgent()`;
+- seção 20.158, página impressa 441: `VolumeAtPrice()`, disponibilidade restrita ao Profit Ultra e Automações Premium ou superior, além da limitação de histórico do Volume Profile.
 
 Documento interno de referência; não substitui validação de compilação na instalação do usuário.
