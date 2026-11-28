@@ -6,7 +6,7 @@
 | Versão | 2.0.0 |
 | Plataforma | Profit One / NTSL 4.4 |
 | Mercados | WINFUT e WDOFUT |
-| Gráfico principal de referência | 60.000 negócios por candle |
+| Referência observada | WINFUT 60.000 negócios por candle; configuração WDOFUT identificada por teste |
 | Estado | FONTE EXPERIMENTAL; COMPILAÇÃO E RECONCILIAÇÃO PENDENTES |
 
 ## 1. Compilação e renderização
@@ -44,7 +44,7 @@ Não selecionar parâmetros por rentabilidade retrospectiva isolada. Procurar es
 
 ## 4. Regra para gráficos de 60.000 negócios
 
-O número de negócios é fixado pelo tipo de candle. Não utilizar `Trades()` como variável de concentração nessa configuração. A dimensão de atividade variável analisada no Plot 2 é `Quantity` (contratos), não número de negócios.
+Em gráficos configurados por quantidade fixa de negócios, essa contagem é determinada pelo tipo de candle. Não utilizar `Trades()` como variável de concentração nessa configuração. A dimensão de atividade variável analisada no Plot 2 é `Quantity` (contratos), não número de negócios. A configuração do WINFUT de referência é 60.000; verificar a configuração efetiva do WDOFUT em cada validação.
 
 ## 5. Bloqueios conhecidos
 
