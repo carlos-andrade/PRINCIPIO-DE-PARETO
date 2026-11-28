@@ -4,7 +4,7 @@
 |---|---|
 | Componente | PARETO FLOW V1 |
 | Fonte | `../INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl` |
-| Estado | COMPILAÇÃO CONFIRMADA; PRIMEIRA RECONCILIAÇÃO NUMÉRICA COINCIDENTE; VALIDAÇÃO MULTIJANELA PENDENTE |
+| Estado | COMPILAÇÃO CONFIRMADA; DUAS JANELAS WINFUT RECONCILIADAS; AMOSTRA B E VALIDAÇÃO WDOFUT PENDENTES |
 | Ambiente | Profit One / NTSL 4.4 |
 | Mercados com compilação evidenciada | WINFUT e WDOFUT |
 | Gráficos evidenciados | WINFUT 60.000 negócios; WDOZ26 5.000 negócios |
@@ -40,7 +40,9 @@
 - [ ] Confirmar que cada gráfico calcula apenas os seus próprios dados.
 - [x] Reproduzir independentemente uma janela WINFUT de 50 candles: 21,4487847% volume e 43,0017606% deslocamento, coincidentes com 21,45% e 43,00% visíveis na captura do Profit.
 - [ ] Confirmar timestamp da barra da captura contra a janela exportada.
-- [ ] Reconciliar pelo menos mais duas janelas com cálculo independente.
+- [x] Reconciliar segunda janela WINFUT (23/09/2026 13:13): cálculo independente 21,8403322% / 37,8356174%; Profit 21,84 / 37,84.
+- [ ] Reconciliar a amostra B WINFUT (11/06/2026 15:32).
+- [ ] Reconciliar pelo menos mais uma janela com cálculo independente.
 - [ ] Repetir em replay e em dados históricos.
 - [ ] Registar diferenças, limitações e resultados.
 
