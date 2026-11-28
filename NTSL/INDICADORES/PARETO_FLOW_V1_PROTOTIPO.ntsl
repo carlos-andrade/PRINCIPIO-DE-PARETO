@@ -3,10 +3,10 @@
 // MODULO  : PARETO FLOW V1 — PROTOTIPO TEMPORAL
 // TIPO    : INDICADOR
 // LINGUAGEM: NTSL 4.4
-// PLATAFORMA: PROFIT ONE (ALVO; COMPILACAO AINDA NAO VERIFICADA)
+// PLATAFORMA: PROFIT ONE / NTSL 4.4
 // MERCADOS: WINFUT e WDOFUT — aplicar separadamente em cada grafico
 // VERSAO  : 1.0.1
-// ESTADO  : EXPERIMENTAL
+// ESTADO  : COMPILADO EM WINFUT E WDOFUT; VALIDACAO FUNCIONAL PENDENTE
 //
 // PLOT 1: participacao do volume financeiro dos candles do grupo superior.
 // PLOT 2: participacao do deslocamento absoluto dos candles do grupo superior.
@@ -17,7 +17,8 @@
 // - Volume e volume financeiro; Quantity representa contratos negociados.
 // - Nao utiliza agressao, book, participantes ou dados intrabar.
 // - Nao identifica absorcao institucional e nao envia ordens.
-// - A compilacao e os resultados devem ser confirmados no Profit One.
+// - Compilacao e plotagem confirmadas pelo utilizador em WINFUT e WDOFUT.
+// - A exatidao matematica e a validacao funcional ainda estao pendentes.
 // ============================================================================
 
 input
