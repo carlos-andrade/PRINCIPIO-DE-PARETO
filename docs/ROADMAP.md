@@ -1,5 +1,16 @@
 # ROADMAP
 
+## Painel de estado
+
+| Campo | Estado |
+|---|---|
+| Repositório | PRINCIPIO-DE-PARETO |
+| Branch de trabalho | main |
+| Fase atual | Fase 4 — Ferramentas e validação |
+| Estado geral | EM_CURSO |
+| Bloqueio principal | Compilação e validação do código NTSL no Profit One |
+| Próximo marco | Compilar o Pareto Flow V1 e reconciliar os casos de teste |
+
 ## Fase 0 — Fundação
 - [x] Reconhecer o repositório e confirmar permissões
 - [x] Estabelecer governança e fluxo de gravação
@@ -28,10 +39,19 @@
 - [ ] Modelos de análise
 - [ ] Auditoria das referências, cálculos e conclusões
 - [x] Criar protótipo NTSL temporal experimental do Pareto Flow
+- [x] Criar diretório exclusivo `NTSL/` e organizar o fonte em `NTSL/INDICADORES/`
+- [x] Corrigir inconsistências estáticas identificadas no protótipo
+- [x] Criar roteiro de validação e casos de teste
 - [ ] Compilar e validar o protótipo no Profit One
 - [ ] Implementar concentração por preço com fonte de dados compatível
 - [ ] Validar em WINFUT e WDOFUT com dados históricos e replay
 
+## Evidências e referências
+
+- Código NTSL: [PARETO_FLOW_V1_PROTOTIPO.ntsl](../NTSL/INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl)
+- Roteiro de validação: [ROTEIRO_VALIDACAO_PARETO_FLOW_V1.md](../NTSL/TESTES/ROTEIRO_VALIDACAO_PARETO_FLOW_V1.md)
+- Inventário NTSL: [NTSL/README.md](../NTSL/README.md)
+
 ## Regra de avanço
 
-Não marcar uma tarefa como concluída sem artefacto verificável no repositório e revisão do conteúdo correspondente. Código não compilado ou não testado deve permanecer identificado como experimental.
+Não marcar uma tarefa como concluída sem artefacto verificável no repositório e revisão do conteúdo correspondente. A criação ou correção de código não equivale a compilação, teste ou validação. Código não compilado ou não testado deve permanecer identificado como experimental.
