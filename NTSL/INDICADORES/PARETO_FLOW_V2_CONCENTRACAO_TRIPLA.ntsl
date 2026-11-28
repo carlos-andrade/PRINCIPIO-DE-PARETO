@@ -1,0 +1,137 @@
+// ============================================================================
+// PROJETO : PRINCIPIO DE PARETO
+// MODULO  : PARETO FLOW V2 — CONCENTRACAO TRIPLA
+// TIPO    : INDICADOR
+// LINGUAGEM: NTSL 4.4
+// PLATAFORMA: PROFIT ONE
+// MERCADOS: WINFUT e WDOFUT — aplicar separadamente em cada grafico
+// GRAFICO-REFERENCIA: 60.000 negocios por candle (configuracao do operador)
+// VERSAO  : 2.0.0
+// ESTADO  : FONTE EXPERIMENTAL; COMPILACAO NO PROFIT PENDENTE
+//
+// PLOT 1: concentracao do volume financeiro nos maiores candles.
+// PLOT 2: concentracao da quantidade de contratos nos maiores candles.
+// PLOT 3: concentracao do deslocamento absoluto entre fechamentos.
+//
+// METODO:
+// - Janela movel de candles.
+// - Cada metrica e ordenada independentemente, em ordem decrescente.
+// - O corte seleciona max(1, Round(Janela * CorteSuperiorPct / 100)) candles.
+// - Cada plot mostra 100 * soma do grupo superior / soma de toda a janela.
+// - O corte e parametrico; nao presume distribuicao 80/20.
+//
+// NOTAS SOBRE GRAFICO DE 60.000 NEGOCIOS:
+// - Trades() retorna o numero de negocios do candle.
+// - Em candles formados por quantidade fixa de 60.000 negocios, essa contagem
+//   e constante e nao discrimina concentracao entre candles.
+// - Quantity representa contratos negociados; Volume representa volume
+//   financeiro. Sao dimensoes diferentes e permanecem em plots separados.
+//
+// LIMITACOES:
+// - Nao calcula volume-at-price nem distribui atividade por preco.
+// - Nao usa agressao, book, participantes ou fluxo intrabar.
+// - Nao identifica absorcao institucional nem gera ordens.
+// - Deslocamento e Abs(Close atual - Close anterior), nao amplitude High-Low.
+// - Quantidade de negocios fixa por candle nao e usada como variavel de ranking.
+// - Fonte ainda precisa compilar e ser reconciliada no Profit One.
+// ============================================================================
+
+input
+  Janela(50);
+  CorteSuperiorPct(20);
+
+var
+  ValoresVolume : Array[1 .. 200] Of Float;
+  ValoresQuantidade : Array[1 .. 200] Of Float;
+  Movimentos : Array[1 .. 200] Of Float;
+  i, j, QtdTopo : Integer;
+  Temp : Float;
+  SomaVolume, SomaVolumeTopo : Float;
+  SomaQuantidade, SomaQuantidadeTopo : Float;
+  SomaMovimento, SomaMovimentoTopo : Float;
+  ConcentracaoVolume, ConcentracaoQuantidade : Float;
+  ConcentracaoMovimento : Float;
+
+begin
+  ConcentracaoVolume := 0;
+  ConcentracaoQuantidade := 0;
+  ConcentracaoMovimento := 0;
+
+  SomaVolume := 0;
+  SomaVolumeTopo := 0;
+  SomaQuantidade := 0;
+  SomaQuantidadeTopo := 0;
+  SomaMovimento := 0;
+  SomaMovimentoTopo := 0;
+
+  if (Janela >= 2) and (Janela <= 200) and
+     (CorteSuperiorPct > 0) and (CorteSuperiorPct <= 100) then
+  begin
+    // Arrays usam indices 1..Janela; series NTSL usam offset 0 para o candle atual.
+    for i := 1 to Janela do
+    begin
+      ValoresVolume[i] := Volume[i - 1];
+      ValoresQuantidade[i] := Quantity[i - 1];
+      Movimentos[i] := Abs(Close[i - 1] - Close[i]);
+
+      SomaVolume := SomaVolume + ValoresVolume[i];
+      SomaQuantidade := SomaQuantidade + ValoresQuantidade[i];
+      SomaMovimento := SomaMovimento + Movimentos[i];
+    end;
+
+    // Ordena volume financeiro em ordem decrescente.
+    for i := 1 to Janela - 1 do
+      for j := 1 to Janela - i do
+        if ValoresVolume[j] < ValoresVolume[j + 1] then
+        begin
+          Temp := ValoresVolume[j];
+          ValoresVolume[j] := ValoresVolume[j + 1];
+          ValoresVolume[j + 1] := Temp;
+        end;
+
+    // Ordena contratos negociados em ordem decrescente.
+    for i := 1 to Janela - 1 do
+      for j := 1 to Janela - i do
+        if ValoresQuantidade[j] < ValoresQuantidade[j + 1] then
+        begin
+          Temp := ValoresQuantidade[j];
+          ValoresQuantidade[j] := ValoresQuantidade[j + 1];
+          ValoresQuantidade[j + 1] := Temp;
+        end;
+
+    // Ordena deslocamentos absolutos em ordem decrescente.
+    for i := 1 to Janela - 1 do
+      for j := 1 to Janela - i do
+        if Movimentos[j] < Movimentos[j + 1] then
+        begin
+          Temp := Movimentos[j];
+          Movimentos[j] := Movimentos[j + 1];
+          Movimentos[j + 1] := Temp;
+        end;
+
+    QtdTopo := Round(Janela * CorteSuperiorPct / 100);
+
+    if QtdTopo < 1 then
+      QtdTopo := 1;
+
+    for i := 1 to QtdTopo do
+    begin
+      SomaVolumeTopo := SomaVolumeTopo + ValoresVolume[i];
+      SomaQuantidadeTopo := SomaQuantidadeTopo + ValoresQuantidade[i];
+      SomaMovimentoTopo := SomaMovimentoTopo + Movimentos[i];
+    end;
+
+    if SomaVolume > 0 then
+      ConcentracaoVolume := 100 * SomaVolumeTopo / SomaVolume;
+
+    if SomaQuantidade > 0 then
+      ConcentracaoQuantidade := 100 * SomaQuantidadeTopo / SomaQuantidade;
+
+    if SomaMovimento > 0 then
+      ConcentracaoMovimento := 100 * SomaMovimentoTopo / SomaMovimento;
+  end;
+
+  Plot(ConcentracaoVolume);
+  Plot2(ConcentracaoQuantidade);
+  Plot3(ConcentracaoMovimento);
+end;
