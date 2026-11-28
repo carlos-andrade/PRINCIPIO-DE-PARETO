@@ -108,7 +108,39 @@ As janelas abaixo foram calculadas independentemente a partir da mesma folha, us
 
 **Procedimento no Profit:** localizar cada candle pelo horário indicado, selecionar a barra e comparar os dois valores do PARETO_FLOW com os resultados acima, arredondados a duas casas. Confirmar que o gráfico é o mesmo tipo de série temporal da planilha e que os dados históricos correspondem ao mesmo contrato/sessão.
 
-**Estado das amostras B e C:** cálculo independente pronto; comparação com Profit pendente.
+**Estado das amostras B e C:** os candles-alvo foram identificados nas capturas do Profit; os valores dos plots PARETO_FLOW ainda precisam ser lidos na barra selecionada para concluir a comparação.
+
+### Confirmação visual dos candles-alvo
+
+O utilizador enviou duas capturas corretas do resumo dos candles, ambas com 60.000 negócios:
+
+**Amostra B — 11/06/2026 15:32:47**
+| Campo | Valor |
+|---|---:|
+| Abertura | 181.277 |
+| Máxima | 181.500 |
+| Mínima | 181.256 |
+| Fechamento | 181.447 |
+| Volume financeiro | 7,70B |
+| Negócios | 60.000 |
+| Contratos negociados | 212,25k |
+| Variação | 170,11 pts (0,09%) |
+| Amplitude | 244 |
+
+**Amostra C — 23/09/2026 13:13:43**
+| Campo | Valor |
+|---|---:|
+| Abertura | 192.168 |
+| Máxima | 192.546 |
+| Mínima | 192.153 |
+| Fechamento | 192.485 |
+| Volume financeiro | 7,60B |
+| Negócios | 60.000 |
+| Contratos negociados | 197,59k |
+| Variação | 316,70 pts (0,16%) |
+| Amplitude | 393 |
+
+As duas capturas confirmam que os candles selecionados pertencem a gráficos de 60.000 negócios, alinhados com a granularidade de WINFUT usada no protocolo. Os valores de referência independentes continuam sendo B: 21,23% / 47,50%; C: 21,84% / 37,95%. As capturas fornecidas são resumos dos candles e não exibem os dois valores do PARETO_FLOW; portanto, a comparação final ainda depende da leitura do cabeçalho do indicador na mesma barra selecionada.
 
 
 ## 8. Ajuste da amostra B — horário efetivamente localizado no Profit
