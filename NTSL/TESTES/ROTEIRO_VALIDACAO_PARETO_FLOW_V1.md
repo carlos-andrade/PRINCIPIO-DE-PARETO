@@ -6,18 +6,20 @@
 | Fonte | `../INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl` |
 | Estado | COMPILAÇÃO CONFIRMADA; VALIDAÇÃO FUNCIONAL PENDENTE |
 | Ambiente | Profit One / NTSL 4.4 |
-| Mercado evidenciado | WINFUT — gráfico de 60.000 negócios |
-| Mercado ainda pendente | WDOFUT |
+| Mercados com compilação evidenciada | WINFUT e WDOFUT |
+| Gráficos evidenciados | WINFUT 60.000 negócios; WDOZ26 5.000 negócios |
+| Mercado ainda pendente de reconciliação funcional | WINFUT e WDOFUT |
 
 ## 1. Gate de compilação
 
 - [x] Importar o fonte no Editor de Estratégias do Profit.
 - [x] Compilar sem erros — confirmação visual enviada pelo utilizador em 28/11/2026.
 - [x] Confirmar que os dois plots são exibidos no gráfico WINFUT.
-- [x] Registar evidência visual da compilação e plotagem nesta conversa.
+- [x] Confirmar que os dois plots são exibidos no gráfico WDOFUT.
+- [x] Registar evidência visual da compilação e plotagem nos dois mercados nesta conversa.
 - [ ] Registar versão exata/build do Profit, se necessário para reprodução.
 
-**Resultado:** compilação confirmada pelo utilizador. A imagem apresenta o indicador PARETO_FLOW [50 20] no gráfico WINFUT 60.000T, com duas séries plotadas. Este resultado comprova compilação e renderização, mas não comprova ainda a exatidão matemática dos cálculos.
+**Resultado:** compilação confirmada pelo utilizador nos dois mercados. A evidência WINFUT apresenta o indicador PARETO_FLOW [50 20] num gráfico de 60.000 negócios, com duas séries plotadas. A evidência WDOFUT apresenta o indicador [50 20] num gráfico WDOZ26 de 5.000 negócios, também com duas séries plotadas. Estas evidências comprovam compilação e renderização nos dois mercados, mas não comprovam ainda a exatidão matemática dos cálculos.
 
 ## 2. Casos funcionais controlados
 
@@ -34,7 +36,7 @@
 ## 3. Validação de mercado
 
 - [x] Executar em gráfico WINFUT.
-- [ ] Executar em gráfico WDOFUT.
+- [x] Executar em gráfico WDOFUT e confirmar compilação/plotagem.
 - [ ] Confirmar que cada gráfico calcula apenas os seus próprios dados.
 - [ ] Comparar manualmente pelo menos três janelas com cálculo independente.
 - [ ] Repetir em replay e em dados históricos.
@@ -51,7 +53,7 @@ Aprovar somente se:
 
 ## 5. Limitações e bloqueios remanescentes
 
-- A compilação está confirmada; a validação funcional ainda não.
+- A compilação e a renderização estão confirmadas em WINFUT e WDOFUT; a validação funcional ainda não.
 - Não existe evidência de backtest/replay.
 - O cálculo de deslocamento utiliza diferenças entre fechamentos consecutivos.
 - O cálculo é temporal e não equivale a Volume-at-Price.
