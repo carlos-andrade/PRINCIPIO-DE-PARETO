@@ -4,32 +4,36 @@
 |---|---|
 | Componente | PARETO FLOW V1 |
 | Fonte | `../INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl` |
-| Estado | PENDENTE |
+| Estado | COMPILAÇÃO CONFIRMADA; VALIDAÇÃO FUNCIONAL PENDENTE |
 | Ambiente | Profit One / NTSL 4.4 |
-| Mercados | WINFUT e WDOFUT |
+| Mercado evidenciado | WINFUT — gráfico de 60.000 negócios |
+| Mercado ainda pendente | WDOFUT |
 
 ## 1. Gate de compilação
 
-- [ ] Importar o fonte no Editor de Estratégias do Profit.
-- [ ] Compilar sem erros.
-- [ ] Registar versão do Profit, data, mensagem do compilador e evidência.
-- [ ] Confirmar que os dois plots são exibidos.
+- [x] Importar o fonte no Editor de Estratégias do Profit.
+- [x] Compilar sem erros — confirmação visual enviada pelo utilizador em 28/11/2026.
+- [x] Confirmar que os dois plots são exibidos no gráfico WINFUT.
+- [x] Registar evidência visual da compilação e plotagem nesta conversa.
+- [ ] Registar versão exata/build do Profit, se necessário para reprodução.
+
+**Resultado:** compilação confirmada pelo utilizador. A imagem apresenta o indicador PARETO_FLOW [50 20] no gráfico WINFUT 60.000T, com duas séries plotadas. Este resultado comprova compilação e renderização, mas não comprova ainda a exatidão matemática dos cálculos.
 
 ## 2. Casos funcionais controlados
 
-| Caso | Entrada/condição | Resultado esperado |
-|---|---|---|
-| T1 | Janela = 50; CorteSuperiorPct = 20 | O grupo superior contém 10 candles. |
-| T2 | Volume igual em todos os candles | Concentração do volume próxima da percentagem do grupo superior, ressalvado o arredondamento. |
-| T3 | Movimento igual em todos os candles | Concentração do movimento próxima da percentagem do grupo superior, ressalvado o arredondamento. |
-| T4 | Soma de volume igual a zero | Plot 1 permanece em zero, sem divisão por zero. |
-| T5 | Soma de movimento igual a zero | Plot 2 permanece em zero, sem divisão por zero. |
-| T6 | Janela fora do intervalo 2–200 | Os plots permanecem em zero. |
-| T7 | Corte fora do intervalo (0, 100] | Os plots permanecem em zero. |
+| Caso | Entrada/condição | Resultado esperado | Estado |
+|---|---|---|---|
+| T1 | Janela = 50; CorteSuperiorPct = 20 | O grupo superior contém 10 candles. | PENDENTE |
+| T2 | Volume igual em todos os candles | Concentração do volume próxima da percentagem do grupo superior, ressalvado o arredondamento. | PENDENTE |
+| T3 | Movimento igual em todos os candles | Concentração do movimento próxima da percentagem do grupo superior, ressalvado o arredondamento. | PENDENTE |
+| T4 | Soma de volume igual a zero | Plot 1 permanece em zero, sem divisão por zero. | PENDENTE |
+| T5 | Soma de movimento igual a zero | Plot 2 permanece em zero, sem divisão por zero. | PENDENTE |
+| T6 | Janela fora do intervalo 2–200 | Os plots permanecem em zero. | PENDENTE |
+| T7 | Corte fora do intervalo (0, 100] | Os plots permanecem em zero. | PENDENTE |
 
 ## 3. Validação de mercado
 
-- [ ] Executar em gráfico WINFUT.
+- [x] Executar em gráfico WINFUT.
 - [ ] Executar em gráfico WDOFUT.
 - [ ] Confirmar que cada gráfico calcula apenas os seus próprios dados.
 - [ ] Comparar manualmente pelo menos três janelas com cálculo independente.
@@ -45,9 +49,10 @@ Aprovar somente se:
 4. WINFUT e WDOFUT forem validados separadamente;
 5. as evidências forem anexadas ao histórico do projeto.
 
-## 5. Bloqueios conhecidos
+## 5. Limitações e bloqueios remanescentes
 
-- O fonte ainda não foi compilado no Profit One.
+- A compilação está confirmada; a validação funcional ainda não.
 - Não existe evidência de backtest/replay.
 - O cálculo de deslocamento utiliza diferenças entre fechamentos consecutivos.
 - O cálculo é temporal e não equivale a Volume-at-Price.
+- A imagem do gráfico mostra os dois plots, mas não substitui a reconciliação matemática dos valores.
