@@ -29,6 +29,8 @@ Consultar [GOVERNANCA](https://github.com/carlos-andrade/GOVERNANCA) quando apli
 
 ## Aplicação financeira — Pareto Flow
 
+- [Manual técnico HTML/CSS — PARETO FLOW V1](docs/MANUAL_PARETO_FLOW_V1.html)
+
 Aplicação exploratória do Princípio de Pareto ao fluxo de mercado, com foco em WINFUT e WDOFUT:
 
 - [Especificação técnica V1](docs/PARETO_FLOW_ESPECIFICACAO_TECNICA_V1.md)
