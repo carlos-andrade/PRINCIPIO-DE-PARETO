@@ -78,3 +78,34 @@ Portanto, a primeira amostra tem **reconciliação numérica e identidade tempor
 ## 6. Conclusão
 
 A planilha contém a informação de volume financeiro necessária. Não são necessárias 51 capturas para esta amostra. A primeira reprodução independente produziu exatamente os valores `21,45` e `43,00` apresentados no Profit, após arredondamento. A auditoria continua aberta até confirmar o timestamp e reproduzir outras janelas.
+
+
+## 7. Duas janelas adicionais pré-calculadas para validação no Profit
+
+As janelas abaixo foram calculadas independentemente a partir da mesma folha, usando 50 registos por janela e os 10 maiores valores. São **valores de referência ainda não comparados com a leitura do Profit**. Os horários identificam o candle mais recente de cada janela.
+
+### Amostra B — 11/06/2026 15:32
+
+| Métrica | Resultado independente |
+|---|---:|
+| Volume financeiro — concentração dos 10 maiores | 21,23% |
+| Deslocamento — concentração dos 10 maiores | 47,50% |
+| Soma do volume nos 50 candles | 371.584.483.198,72 |
+| Soma do volume nos 10 maiores | 78.882.799.536,52 |
+| Soma dos 50 deslocamentos | 7.665,71 pontos |
+| Soma dos 10 maiores deslocamentos | 3.641,49 pontos |
+
+### Amostra C — 23/09/2026 13:13
+
+| Métrica | Resultado independente |
+|---|---:|
+| Volume financeiro — concentração dos 10 maiores | 21,84% |
+| Deslocamento — concentração dos 10 maiores | 37,95% |
+| Soma do volume nos 50 candles | 374.405.204.072,88 |
+| Soma do volume nos 10 maiores | 81.771.340.372,84 |
+| Soma dos 50 deslocamentos | 12.331,01 pontos |
+| Soma dos 10 maiores deslocamentos | 4.679,04 pontos |
+
+**Procedimento no Profit:** localizar cada candle pelo horário indicado, selecionar a barra e comparar os dois valores do PARETO_FLOW com os resultados acima, arredondados a duas casas. Confirmar que o gráfico é o mesmo tipo de série temporal da planilha e que os dados históricos correspondem ao mesmo contrato/sessão.
+
+**Estado das amostras B e C:** cálculo independente pronto; comparação com Profit pendente.
