@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | PRINCÍPIO DE PARETO |
 | Componente | Código-fonte NTSL |
-| Estado | EM_DESENVOLVIMENTO |
+| Estado | EM_VALIDACAO |
 | Plataforma-alvo | Profit One / NTSL 4.4 |
 | Branch | main |
 
@@ -33,7 +33,7 @@ Diretório exclusivo para fontes escritos em NTSL. Códigos de outras linguagens
 
 | Fonte | Tipo | Estado |
 |---|---|---|
-| [PARETO_FLOW_V1_PROTOTIPO.ntsl](INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl) | Indicador temporal | EXPERIMENTAL — compilação pendente |
+| [PARETO_FLOW_V1_PROTOTIPO.ntsl](INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl) | Indicador temporal | COMPILADO NO PROFIT ONE — validação funcional pendente |
 
 ## Critério de aceitação
 
@@ -42,3 +42,5 @@ Um fonte só passa a `VALIDADO_NO_PROFIT` depois de:
 - produzir valores coerentes em casos controlados;
 - ser testado em replay/histórico nos mercados previstos;
 - ter limitações e evidências registadas.
+
+A compilação isolada não equivale à validação funcional ou operacional.
