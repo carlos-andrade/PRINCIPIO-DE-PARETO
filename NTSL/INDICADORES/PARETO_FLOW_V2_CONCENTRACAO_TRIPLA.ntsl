@@ -5,7 +5,8 @@
 // LINGUAGEM: NTSL 4.4
 // PLATAFORMA: PROFIT ONE
 // MERCADOS: WINFUT e WDOFUT — aplicar separadamente em cada grafico
-// GRAFICO-REFERENCIA: 60.000 negocios por candle (configuracao do operador)
+// GRAFICO DE REFERENCIA: WINFUT 60.000 negocios/candle; WDOFUT deve ser
+// identificado pela configuracao efetiva de cada grafico/teste.
 // VERSAO  : 2.0.0
 // ESTADO  : FONTE EXPERIMENTAL; COMPILACAO NO PROFIT PENDENTE
 //
