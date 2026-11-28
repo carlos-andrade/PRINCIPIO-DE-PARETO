@@ -33,12 +33,13 @@ Diretório exclusivo para fontes escritos em NTSL. Códigos de outras linguagens
 
 | Fonte | Tipo | Estado |
 |---|---|---|
-| [PARETO_FLOW_V1_PROTOTIPO.ntsl](INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl) | Indicador temporal | COMPILADO; três janelas WINFUT reconciliadas; validação WDOFUT e testes funcionais pendentes |
+| [PARETO_FLOW_V1_PROTOTIPO.ntsl](INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl) | Indicador temporal | COMPILADO; três janelas WINFUT reconciliadas; auditoria de referência WDOFUT preparada; comparação no Profit e testes funcionais pendentes |
 | [VOLUME_FINANCEIRO_V1.ntsl](INDICADORES/VOLUME_FINANCEIRO_V1.ntsl) | Volume financeiro + média móvel | FONTE PUBLICADO — compilação pendente |
 
 ## Auditorias
 
-- [Primeira auditoria matemática PARETO FLOW V1 — WINFUT](TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WINFUT.md)
+- [Auditoria matemática PARETO FLOW V1 — WINFUT](TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WINFUT.md)
+- [Auditoria matemática PARETO FLOW V1 — WDOFUT](TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WDOFUT.md)
 
 ## Critério de aceitação
 
