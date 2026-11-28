@@ -109,3 +109,26 @@ As janelas abaixo foram calculadas independentemente a partir da mesma folha, us
 **Procedimento no Profit:** localizar cada candle pelo horário indicado, selecionar a barra e comparar os dois valores do PARETO_FLOW com os resultados acima, arredondados a duas casas. Confirmar que o gráfico é o mesmo tipo de série temporal da planilha e que os dados históricos correspondem ao mesmo contrato/sessão.
 
 **Estado das amostras B e C:** cálculo independente pronto; comparação com Profit pendente.
+
+
+## 8. Ajuste da amostra B — horário efetivamente localizado no Profit
+
+Em 28/11/2026, o utilizador enviou o resumo do candle mais próximo do horário de referência inicialmente calculado como 11/06/2026 15:32.
+
+Dados visíveis no resumo do Profit:
+
+| Campo | Valor |
+|---|---:|
+| Timestamp | 11/06/2026 15:31:26 |
+| Abertura | 5.315,88 |
+| Máxima | 5.320,02 |
+| Mínima | 5.314,85 |
+| Fechamento | 5.316,92 |
+| Volume financeiro exibido | 872,89 milhões |
+| Negócios | 5.000 |
+| Contratos negociados | 16,42 mil |
+| Amplitude | 5,17 pontos |
+
+**Importante:** a captura comprova o resumo do candle, mas não mostra os valores dos plots PARETO_FLOW. O timestamp efetivo é 15:31:26, não 15:32. A comparação de referência B fica suspensa até selecionar a mesma barra na exportação e obter os dois valores do indicador no Profit. Não usar os valores esperados originalmente calculados para 15:32 como se fossem da barra 15:31:26.
+
+Também fica registado que a captura identifica 5.000 negócios; confirmar que o gráfico utilizado para esta amostra corresponde à série de 60.000 negócios prevista no protocolo antes de a aceitar como amostra equivalente.
