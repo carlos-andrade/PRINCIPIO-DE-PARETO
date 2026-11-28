@@ -20,7 +20,7 @@ input
   CorteSuperiorPct(20);
 
 var
-  Volores : Array[200] Of Float;
+  ValoresVolume : Array[1..200] Of Float;
   Movimentos : Array[200] Of Float;
   i, j, QtdTopo : Integer;
   Temp : Float;
