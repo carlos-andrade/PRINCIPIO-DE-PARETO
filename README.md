@@ -36,6 +36,9 @@ Aplicação exploratória do Princípio de Pareto ao fluxo de mercado, com foco 
 - [Estudo aplicado ao mercado futuro](aplicacoes/PARETO_FLOW_MERCADO_FUTURO.md)
 - [Diretório exclusivo de código NTSL](NTSL/README.md)
 - [Protótipo temporal NTSL V1](NTSL/INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl)
-- [Roteiro de validação V1](NTSL/TESTES/ROTEIRO_VALIDACAO_PARETO_FLOW_V1.md)
+- [Indicador de Volume Financeiro V1](NTSL/INDICADORES/VOLUME_FINANCEIRO_V1.ntsl)
+- [Especificação do Volume Financeiro V1](docs/VOLUME_FINANCEIRO_ESPECIFICACAO_V1.md)
+- [Roteiro de validação do Volume Financeiro V1](NTSL/TESTES/ROTEIRO_VALIDACAO_VOLUME_FINANCEIRO_V1.md)
+- [Roteiro de validação Pareto Flow V1](NTSL/TESTES/ROTEIRO_VALIDACAO_PARETO_FLOW_V1.md)
 
-O protótipo permanece experimental e requer compilação e validação no Profit One. A análise por preço real permanece condicionada à disponibilidade de dados compatíveis; não presumir aderência à proporção 80/20.
+O indicador de volume financeiro utiliza a série nativa `Volume` do NTSL e compara cada candle com uma média aritmética móvel. A compilação e a validação funcional no Profit One permanecem pendentes. O Pareto Flow continua experimental; a análise por preço real depende de fonte de dados compatível. Não presumir aderência à proporção 80/20.
