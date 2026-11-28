@@ -1,0 +1,56 @@
+// ============================================================================
+// PROJETO   : PRINCIPIO DE PARETO
+// MODULO    : VOLUME FINANCEIRO
+// TIPO      : INDICADOR
+// LINGUAGEM : NTSL 4.4
+// PLATAFORMA: PROFIT ONE
+// MERCADOS  : WINFUT e WDOFUT (aplicar separadamente em cada grafico)
+// VERSAO    : 1.0.0
+// ESTADO    : FONTE PUBLICADO — COMPILACAO E VALIDACAO FUNCIONAL PENDENTES
+//
+// OBJETIVO:
+// Exibir o volume financeiro de cada candle e sua media aritmetica movel.
+// O indicador permite observar expansao/retracao da atividade financeira.
+//
+// PLOT 1: volume financeiro por candle (histograma).
+// PLOT 2: media aritmetica do volume financeiro (linha).
+//
+// CORES DO HISTOGRAMA:
+// Verde: volume atual igual ou superior a media.
+// Vermelho: volume atual inferior a media.
+//
+// LIMITACOES:
+// - Usa a serie nativa Volume, definida no manual NTSL como volume financeiro.
+// - Quantity representa contratos negociados e nao e utilizada neste indicador.
+// - A leitura depende do ativo, feed, periodicidade e tipo de grafico.
+// - Em graficos atemporais, cada candle representa a unidade definida pelo grafico.
+// - Volume elevado nao comprova absorcao, agressao compradora/vendedora ou atuacao institucional.
+// - Nao utiliza dados de book, agressao, participantes ou negocios por nivel de preco.
+// - Nao gera sinais de compra/venda nem envia ordens.
+// - Compilacao e comportamento ainda precisam ser confirmados no Profit One.
+// ============================================================================
+
+input
+  PeriodoMedia(20);
+
+var
+  VolumeFinanceiro : Float;
+  MediaVolumeFinanceiro : Float;
+
+begin
+  VolumeFinanceiro := Volume;
+  MediaVolumeFinanceiro := Media(PeriodoMedia, Volume);
+
+  Plot(VolumeFinanceiro);
+  Plot2(MediaVolumeFinanceiro);
+
+  SetPlotType(1, 1);
+  SetPlotWidth(1, 3);
+  SetPlotWidth(2, 2);
+  SetPlotColor(2, clYellow);
+
+  if (VolumeFinanceiro >= MediaVolumeFinanceiro) then
+    SetPlotColor(1, clGreen)
+  else
+    SetPlotColor(1, clRed);
+end;
