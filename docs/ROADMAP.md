@@ -8,8 +8,8 @@
 | Branch de trabalho | main |
 | Fase atual | Fase 4 — Ferramentas e validação |
 | Estado geral | EM_CURSO |
-| Bloqueio principal | Conferir no Profit as três amostras WDOFUT pré-calculadas e executar os testes funcionais T1–T7 |
-| Próximo marco | Reconciliar os casos de teste e validar em WINFUT/WDOFUT |
+| Bloqueio principal | Compilar e reconciliar PARETO FLOW V2; concluir validação WDOFUT V1 e testes funcionais |
+| Próximo marco | Compilar V2, confirmar os três plots e reconciliar Volume, Quantity e deslocamento |
 
 ## Fase 0 — Fundação
 - [x] Reconhecer o repositório e confirmar permissões
@@ -39,6 +39,8 @@
 - [ ] Modelos de análise
 - [ ] Auditoria das referências, cálculos e conclusões
 - [x] Criar protótipo NTSL temporal experimental do Pareto Flow
+- [x] Especificar evolução V2 com concentração independente de volume financeiro, contratos e deslocamento
+- [x] Criar fonte experimental NTSL V2 com três plots e roteiro de validação
 - [x] Elaborar manual técnico HTML/CSS do PARETO FLOW V1 e indexá-lo no README
 - [x] Criar diretório exclusivo `NTSL/` e organizar o fonte em `NTSL/INDICADORES/`
 - [x] Corrigir inconsistências estáticas identificadas no protótipo
@@ -53,6 +55,8 @@
 - [ ] Executar casos funcionais T1–T7
 - [ ] Reconciliar os casos funcionais T1–T7
 - [ ] Validar em WINFUT e WDOFUT com dados históricos e replay
+- [ ] Compilar e validar PARETO FLOW V2 no Profit One
+- [ ] Reconciliar Plot 2 (Quantity) com a série nativa de contratos negociados
 - [ ] Implementar concentração por preço com fonte de dados compatível
 
 ## Evidências e referências
