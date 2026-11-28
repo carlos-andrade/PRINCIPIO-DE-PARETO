@@ -95,7 +95,9 @@ As janelas foram recalculadas diretamente sobre as 50 linhas correspondentes na 
 | Soma dos 50 deslocamentos | 7.846,45 pontos |
 | Soma dos 10 maiores deslocamentos | 3.641,49 pontos |
 
-O utilizador enviou o resumo do candle 11/06/2026 15:32:47, com 60.000 negócios, fechamento 181.447, volume financeiro exibido 7,70B e amplitude 244. O resumo identifica o candle, mas não mostra os valores dos plots PARETO_FLOW. **Comparação dos plots no Profit ainda pendente.**
+O utilizador enviou a captura do gráfico WINFUT 60.000 negócios com a barra de 11/06/2026 15:32 selecionada. O cabeçalho apresenta `PARETO_FLOW [50 20] 21,23 46,41`. O resumo individual anteriormente enviado para 11/06/2026 15:32:47 identifica o candle com 60.000 negócios, fechamento 181.447, volume financeiro 7,70B e amplitude 244.
+
+**Resultado da amostra B:** cálculo independente 21,2287658% / 46,4093953%; Profit 21,23% / 46,41%. Coincidência nos dois plots após arredondamento a duas casas decimais.
 
 ### Amostra C — 23/09/2026 13:13
 
@@ -116,15 +118,15 @@ O utilizador enviou o resumo do candle 23/09/2026 13:13:43, com 60.000 negócios
 
 Uma versão anterior deste documento registava incorretamente 47,50% para o deslocamento da amostra B e 37,95% para a amostra C, devido a somas totais de deslocamento incorretas. Esses números foram substituídos pelos recálculos acima e não devem ser usados.
 
-A amostra A (27/11/2026 18:05) e a amostra C (23/09/2026 13:13) têm reconciliação numérica e temporal confirmada. A amostra B está identificada, mas aguarda a captura do gráfico com os valores do PARETO_FLOW na barra correspondente.
+As três amostras WINFUT — A (27/11/2026 18:05), B (11/06/2026 15:32) e C (23/09/2026 13:13) — têm reconciliação numérica e temporal confirmada. Em cada amostra, os dois plots coincidem com o cálculo independente após arredondamento a duas casas decimais.
 
 ## 8. Próximos passos
 
 1. [x] Reconciliar a amostra A em WINFUT.
 2. [x] Reconciliar a amostra C em WINFUT.
-3. [ ] Obter a leitura dos dois plots na amostra B e comparar com 21,23% / 46,41%.
+3. [x] Reconciliar a amostra B WINFUT (11/06/2026 15:32): 21,23% / 46,41% coincidentes.
 4. [ ] Repetir a reconciliação em WDOFUT.
 5. [ ] Executar os casos funcionais controlados T1–T7.
 6. [ ] Só então considerar a validação matemática multijanela concluída.
 
-**Estado geral:** duas janelas WINFUT reconciliadas; uma janela WINFUT pendente; WDOFUT pendente de reconciliação matemática.
+**Estado geral:** três janelas WINFUT reconciliadas; reconciliação matemática em WDOFUT e testes funcionais T1–T7 pendentes.
