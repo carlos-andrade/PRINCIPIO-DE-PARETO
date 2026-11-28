@@ -8,7 +8,7 @@
 | Branch de trabalho | main |
 | Fase atual | Fase 4 — Ferramentas e validação |
 | Estado geral | EM_CURSO |
-| Bloqueio principal | Concluir a amostra B WINFUT e a reconciliação matemática WDOFUT |
+| Bloqueio principal | Concluir a reconciliação matemática WDOFUT e os testes funcionais T1–T7 |
 | Próximo marco | Reconciliar os casos de teste e validar em WINFUT/WDOFUT |
 
 ## Fase 0 — Fundação
@@ -45,8 +45,8 @@
 - [x] Compilar o protótipo no Profit One e confirmar os dois plots no gráfico WINFUT
 - [x] Reproduzir independentemente duas janelas WINFUT com coincidência dos dois plots após arredondamento
 - [x] Confirmar timestamp e reconciliar a amostra C WINFUT (23/09/2026 13:13)
-- [ ] Reconciliar a amostra B WINFUT (11/06/2026 15:32)
-- [ ] Reconciliar mais uma janela e executar casos funcionais
+- [x] Reconciliar a amostra B WINFUT (11/06/2026 15:32): 21,23% / 46,41% coincidentes com Profit
+- [ ] Reconciliar mais uma janela e executar casos funcionais T1–T7
 - [ ] Reconciliar os casos funcionais T1–T7
 - [ ] Validar em WINFUT e WDOFUT com dados históricos e replay
 - [ ] Implementar concentração por preço com fonte de dados compatível
