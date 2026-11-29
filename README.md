@@ -41,6 +41,7 @@ Aplicação exploratória do Princípio de Pareto ao fluxo de mercado, com foco 
 - [Protótipo temporal NTSL V1](NTSL/INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl)
 - [Indicador NTSL V2 — concentração tripla](NTSL/INDICADORES/PARETO_FLOW_V2_CONCENTRACAO_TRIPLA.ntsl)
 - [Roteiro de validação V2](NTSL/TESTES/ROTEIRO_VALIDACAO_PARETO_FLOW_V2.md)
+- [Auditoria matemática V2 — WINFUT e WDOFUT](NTSL/TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V2.md)
 - [Indicador de Volume Financeiro V1](NTSL/INDICADORES/VOLUME_FINANCEIRO_V1.ntsl)
 - [Especificação do Volume Financeiro V1](docs/VOLUME_FINANCEIRO_ESPECIFICACAO_V1.md)
 - [Roteiro de validação do Volume Financeiro V1](NTSL/TESTES/ROTEIRO_VALIDACAO_VOLUME_FINANCEIRO_V1.md)
