@@ -1,40 +1,53 @@
 // ============================================================================
-// PROJETO : PRINCIPIO DE PARETO
-// MODULO  : PARETO FLOW V2 — CONCENTRACAO TRIPLA
-// TIPO    : INDICADOR
-// LINGUAGEM: NTSL 4.4
-// PLATAFORMA: PROFIT ONE
-// MERCADOS: WINFUT e WDOFUT — aplicar separadamente em cada grafico
-// GRAFICO DE REFERENCIA: WINFUT 60.000 negocios/candle; WDOFUT deve ser
-// identificado pela configuracao efetiva de cada grafico/teste.
-// VERSAO  : 2.0.0
-// ESTADO  : FONTE EXPERIMENTAL; COMPILACAO NO PROFIT PENDENTE
+// IDENTIFICACAO
+// PROJETO       : PRINCIPIO DE PARETO
+// NOME          : PARETO FLOW V2 — CONCENTRACAO TRIPLA
+// ID            : PP-NTSL-IND-002
+// TIPO          : INDICADOR
+// VERSAO        : 2.0.1
+// LINGUAGEM     : NTSL 4.4
+// PLATAFORMA    : PROFIT ONE
+// MERCADOS      : WINFUT e WDOFUT (aplicar separadamente)
+// GRAFICO       : WINFUT de referencia: 60.000 negocios/candle.
+//                 WDOFUT: identificar a configuracao efetiva em cada teste.
+// ESTADO        : FONTE EXPERIMENTAL; COMPILACAO NO PROFIT PENDENTE
 //
-// PLOT 1: concentracao do volume financeiro nos maiores candles.
-// PLOT 2: concentracao da quantidade de contratos nos maiores candles.
-// PLOT 3: concentracao do deslocamento absoluto entre fechamentos.
+// FINALIDADE
+// Medir concentracao temporal independente de volume financeiro, contratos
+// negociados e deslocamento absoluto dos fechamentos.
 //
-// METODO:
-// - Janela movel de candles.
-// - Cada metrica e ordenada independentemente, em ordem decrescente.
-// - O corte seleciona max(1, Round(Janela * CorteSuperiorPct / 100)) candles.
-// - Cada plot mostra 100 * soma do grupo superior / soma de toda a janela.
-// - O corte e parametrico; nao presume distribuicao 80/20.
+// ENTRADAS / PARAMETROS
+// Janela             : candles analisados (2 a 200; padrao 50).
+// CorteSuperiorPct   : percentual selecionado em cada metrica (padrao 20%).
 //
-// NOTAS SOBRE GRAFICO DE 60.000 NEGOCIOS:
-// - Trades() retorna o numero de negocios do candle.
-// - Em candles formados por quantidade fixa de 60.000 negocios, essa contagem
-//   e constante e nao discrimina concentracao entre candles.
-// - Quantity representa contratos negociados; Volume representa volume
-//   financeiro. Sao dimensoes diferentes e permanecem em plots separados.
+// SAIDAS / PLOTS
+// Plot 1             : concentracao do volume financeiro.
+// Plot 2             : concentracao da quantidade de contratos.
+// Plot 3             : concentracao do deslocamento absoluto.
 //
-// LIMITACOES:
-// - Nao calcula volume-at-price nem distribui atividade por preco.
-// - Nao usa agressao, book, participantes ou fluxo intrabar.
-// - Nao identifica absorcao institucional nem gera ordens.
-// - Deslocamento e Abs(Close atual - Close anterior), nao amplitude High-Low.
-// - Quantidade de negocios fixa por candle nao e usada como variavel de ranking.
-// - Fonte ainda precisa compilar e ser reconciliada no Profit One.
+// DADOS E DEPENDENCIAS
+// Series nativas     : Volume, Quantity, Close.
+// Dependencias       : nenhuma funcao externa ou indicador auxiliar.
+//
+// METODO E PREMISSAS
+// Cada metrica e ordenada independentemente em ordem decrescente.
+// Corte = max(1, Round(Janela * CorteSuperiorPct / 100)).
+// Deslocamento = Abs(Close atual - Close anterior).
+//
+// LIMITACOES / SEGURANCA
+// Nao calcula volume-at-price, agressao, book, participantes ou fluxo intrabar.
+// Nao identifica absorcao institucional, nao gera sinais nem envia ordens.
+// Em candles de quantidade fixa de negocios, Trades() nao discrimina atividade.
+// Quantity (contratos) e Volume (financeiro) sao dimensoes distintas.
+// A proporcao 80/20 nao e presumida. Fonte experimental.
+//
+// VALIDACAO
+// Compilacao, reconciliacao independente e testes WINFUT/WDOFUT: PENDENTES.
+// A validacao de Quantity depende da serie nativa no Profit.
+//
+// HISTORICO
+// 2.0.1 — 2026-11-29 — Inclusao do cabecalho tecnico padronizado; logica preservada.
+// 2.0.0 — Versao inicial.
 // ============================================================================
 
 input
