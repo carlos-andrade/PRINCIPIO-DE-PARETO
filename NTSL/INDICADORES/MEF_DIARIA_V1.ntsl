@@ -1,0 +1,116 @@
+// ============================================================================
+// IDENTIFICACAO
+// PROJETO       : PRINCIPIO DE PARETO
+// NOME          : MEDIA DE EQUILIBRIO DE FLUXO DIARIA
+// ID            : PP-NTSL-IND-005
+// TIPO          : INDICADOR
+// VERSAO        : 1.0.0
+// LINGUAGEM     : NTSL 4.4
+// PLATAFORMA    : PROFIT ONE
+// MERCADOS      : WINFUT e WDOFUT (aplicar separadamente)
+// GRAFICO       : Temporal ou atemporal; referencia 60.000 negocios/candle
+// ESTADO        : FONTE EXPERIMENTAL; COMPILACAO E VALIDACAO PENDENTES
+//
+// FINALIDADE
+// Calcular media movel de OHLC4 ponderada naturalmente por contratos
+// negociados (Quantity), limitada aos candles do pregao corrente.
+// Plotar tambem a media aritmetica de OHLC4 como referencia comparativa.
+//
+// ENTRADAS / PARAMETROS
+// PeriodoMedia       : candles validos na janela (2 a 200; padrao 20).
+// HoraInicioPregao   : abertura no timezone da bolsa, formato HHMM (padrao 0900).
+//
+// SAIDAS / PLOTS
+// Plot 1             : MEF = soma(OHLC4 * Quantity) / soma(Quantity), em pontos.
+// Plot 2             : media aritmetica de OHLC4 na mesma janela, em pontos.
+//
+// DADOS E DEPENDENCIAS
+// Series nativas     : Open, High, Low, Close, Quantity, Date, TimeExchange.
+// Dependencias       : nenhuma funcao externa ou indicador auxiliar.
+//
+// METODO E PREMISSAS
+// OHLC4 = (Open + High + Low + Close) / 4.
+// Peso natural = Quantity do candle; sem winsorizacao ou limite artificial.
+// Janela fixa dos ultimos N candles com Date igual ao candle atual e horario
+// TimeExchange igual ou posterior a HoraInicioPregao.
+//
+// LIMITACOES / SEGURANCA
+// OHLC4 e proxy geometrico, nao preco medio real dos negocios.
+// Ponderar OHLC4 por Quantity e aproximacao por candle, nao VWAP tick a tick.
+// Nao mede agressao, book, volume-at-price, participantes ou intencao institucional.
+// Candle atemporal que atravesse a abertura nao e fracionado intrabar.
+// Sessoes noturnas/data de pregao diferente da data do candle exigem evolucao.
+// Historico carregado deve conter a sessao desde a abertura para evitar janela
+// parcial apresentada como completa.
+// Nao gera sinais, nao envia ordens e nao utiliza dados de outros ativos.
+//
+// VALIDACAO
+// Compilacao Profit One/NTSL 4.4: PENDENTE.
+// Reconciliacao independente, reset por pregao e testes 60.000 negocios: PENDENTES.
+//
+// HISTORICO
+// 1.0.0 — 2026-11-29 — Primeira implementacao: OHLC4 ponderado por Quantity;
+//          janela de 20 candles por padrao; elegibilidade por data/horario.
+// ============================================================================
+
+input
+  PeriodoMedia(20);
+  HoraInicioPregao(900);
+
+var
+  i : Integer;
+  QuantidadeCandles : Integer;
+  SomaPonderada : Float;
+  SomaQuantidade : Float;
+  SomaOHLC4 : Float;
+  PrecoCandle : Float;
+  MediaEquilibrioFluxo : Float;
+  MediaOHLC4 : Float;
+
+begin
+  QuantidadeCandles := 0;
+  SomaPonderada := 0;
+  SomaQuantidade := 0;
+  SomaOHLC4 := 0;
+
+  if (PeriodoMedia >= 2) and (PeriodoMedia <= 200) then
+  begin
+    // Reconstroi a janela a cada candle, sem estado acumulado entre pregoes.
+    // Data e horario qualificam cada observacao como parte da sessao atual.
+    for i := 0 to PeriodoMedia - 1 do
+    begin
+      if (Date[i] = Date) and (TimeExchange[i] >= HoraInicioPregao) then
+      begin
+        PrecoCandle := (Open[i] + High[i] + Low[i] + Close[i]) / 4;
+        SomaPonderada := SomaPonderada + (PrecoCandle * Quantity[i]);
+        SomaQuantidade := SomaQuantidade + Quantity[i];
+        SomaOHLC4 := SomaOHLC4 + PrecoCandle;
+        QuantidadeCandles := QuantidadeCandles + 1;
+      end;
+    end;
+
+    // So apresenta valores com N candles da sessao e peso total positivo.
+    if (QuantidadeCandles = PeriodoMedia) and (SomaQuantidade > 0) then
+    begin
+      MediaEquilibrioFluxo := SomaPonderada / SomaQuantidade;
+      MediaOHLC4 := SomaOHLC4 / QuantidadeCandles;
+      Plot(MediaEquilibrioFluxo);
+      Plot2(MediaOHLC4);
+    end
+    else
+    begin
+      NoPlot(1);
+      NoPlot(2);
+    end;
+  end
+  else
+  begin
+    NoPlot(1);
+    NoPlot(2);
+  end;
+
+  SetPlotWidth(1, 2);
+  SetPlotColor(1, clLime);
+  SetPlotWidth(2, 1);
+  SetPlotColor(2, clSilver);
+end;
