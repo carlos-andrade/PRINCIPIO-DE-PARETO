@@ -44,7 +44,7 @@ A soma é atualizada incrementalmente. Quando a quantidade de candles excede N, 
 
 O indicador utiliza `TimeExchange()`, documentada no Manual NTSL 4.4 como horário do candle no timezone da bolsa. A flag `AguardandoAbertura` é armada enquanto o horário do candle está abaixo de `HoraInicioPregao`; no primeiro candle avaliado a partir do horário configurado, a soma e o contador são reinicializados.
 
-A flag também é armada na inicialização do histórico carregado. Isso permite inicializar a primeira sessão visível, mas a sequência de sessões seguintes deve ser confirmada no Profit com o histórico efetivamente carregado.
+A flag também é armada na inicialização do histórico carregado. Como fallback para gráficos sem candles pré-abertura, uma mudança em `Date()` com `TimeExchange()` já igual ou superior ao horário configurado também arma o reset. A combinação deve ser validada no Profit em ativos com sessão noturna ou data de negociação distinta da data civil; nesses casos, o horário configurado deve representar a abertura efetiva que se deseja usar.
 
 ## 5. Comportamento esperado
 
@@ -57,7 +57,7 @@ A flag também é armada na inicialização do histórico carregado. Isso permit
 ## 6. Limitações conhecidas
 
 1. **Gráficos atemporais:** o candle é uma unidade de negócios/volume, não uma unidade temporal fixa. Um candle pode começar antes e terminar depois da hora de abertura. O NTSL avalia o candle como uma unidade; esta V1 não divide o candle nem reconstrói negócios intrabar.
-2. **Histórico disponível:** a detecção da abertura depende da sequência de horários disponível no gráfico. Se o template omitir candles anteriores ao horário de abertura em sessões subsequentes, o reset precisa ser verificado e poderá exigir evolução da lógica.
+2. **Histórico e data de negociação:** a detecção combina a flag armada antes da abertura com a mudança de `Date()` como fallback. Em ativos com sessão noturna, a data atribuída pela plataforma e o início operacional do pregão podem não coincidir com a data civil; confirmar esse comportamento no gráfico real.
 3. **Sessões especiais:** feriados, horários reduzidos, leilões e sessões noturnas podem exigir uma regra de calendário/horário mais específica.
 4. O indicador não é uma VWAP, TWAP, preço médio ponderado ou sinal de entrada/saída.
 
