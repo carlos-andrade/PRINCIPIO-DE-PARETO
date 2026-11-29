@@ -1,33 +1,48 @@
 // ============================================================================
-// PROJETO   : PRINCIPIO DE PARETO
-// MODULO    : VOLUME FINANCEIRO
-// TIPO      : INDICADOR
-// LINGUAGEM : NTSL 4.4
-// PLATAFORMA: PROFIT ONE
-// MERCADOS  : WINFUT e WDOFUT (aplicar separadamente em cada grafico)
-// VERSAO    : 1.0.0
-// ESTADO    : FONTE PUBLICADO — COMPILACAO E VALIDACAO FUNCIONAL PENDENTES
+// IDENTIFICACAO
+// PROJETO       : PRINCIPIO DE PARETO
+// NOME          : VOLUME FINANCEIRO
+// ID            : PP-NTSL-IND-003
+// TIPO          : INDICADOR
+// VERSAO        : 1.0.1
+// LINGUAGEM     : NTSL 4.4
+// PLATAFORMA    : PROFIT ONE
+// MERCADOS      : WINFUT e WDOFUT (aplicar separadamente)
+// GRAFICO       : Unidade definida pelo grafico ativo (temporal ou atemporal)
+// ESTADO        : FONTE PUBLICADA; COMPILACAO E VALIDACAO FUNCIONAL PENDENTES
 //
-// OBJETIVO:
-// Exibir o volume financeiro de cada candle e sua media aritmetica movel.
-// O indicador permite observar expansao/retracao da atividade financeira.
+// FINALIDADE
+// Exibir o volume financeiro de cada candle e sua media aritmetica movel,
+// permitindo observar expansao e retracao da atividade financeira.
 //
-// PLOT 1: volume financeiro por candle (histograma).
-// PLOT 2: media aritmetica do volume financeiro (linha).
+// ENTRADAS / PARAMETROS
+// PeriodoMedia       : periodo da media movel (padrao 20).
 //
-// CORES DO HISTOGRAMA:
-// Verde: volume atual igual ou superior a media.
-// Vermelho: volume atual inferior a media.
+// SAIDAS / PLOTS
+// Plot 1             : volume financeiro por candle (histograma).
+// Plot 2             : media aritmetica movel do volume financeiro (linha).
 //
-// LIMITACOES:
-// - Usa a serie nativa Volume, definida no manual NTSL como volume financeiro.
-// - Quantity representa contratos negociados e nao e utilizada neste indicador.
-// - A leitura depende do ativo, feed, periodicidade e tipo de grafico.
-// - Em graficos atemporais, cada candle representa a unidade definida pelo grafico.
-// - Volume elevado nao comprova absorcao, agressao compradora/vendedora ou atuacao institucional.
-// - Nao utiliza dados de book, agressao, participantes ou negocios por nivel de preco.
-// - Nao gera sinais de compra/venda nem envia ordens.
-// - Compilacao e comportamento ainda precisam ser confirmados no Profit One.
+// DADOS E DEPENDENCIAS
+// Serie nativa       : Volume.
+// Dependencias       : Media() nativa da NTSL; nenhuma dependencia externa.
+//
+// METODO E PREMISSAS
+// Compara Volume atual com Media(PeriodoMedia, Volume).
+// Histograma verde quando Volume >= media; vermelho caso contrario.
+//
+// LIMITACOES / SEGURANCA
+// Volume e volume financeiro; Quantity representa contratos negociados.
+// Leitura depende do ativo, feed, periodicidade e tipo de grafico.
+// Volume elevado nao comprova absorcao, agressao ou atuacao institucional.
+// Nao usa book, participantes ou negocios por nivel de preco.
+// Nao gera sinais de compra/venda nem envia ordens.
+//
+// VALIDACAO
+// Compilacao, plotagem e comportamento no Profit One: PENDENTES.
+//
+// HISTORICO
+// 1.0.1 — 2026-11-29 — Inclusao do cabecalho tecnico padronizado; logica preservada.
+// 1.0.0 — Versao inicial.
 // ============================================================================
 
 input
