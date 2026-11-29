@@ -36,6 +36,7 @@ Diretório exclusivo para fontes escritos em NTSL. Códigos de outras linguagens
 | [PARETO_FLOW_V1_PROTOTIPO.ntsl](INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl) | Indicador temporal | COMPILADO; três janelas WINFUT reconciliadas; validação WDOFUT e testes funcionais pendentes |
 | [PARETO_FLOW_V2_CONCENTRACAO_TRIPLA.ntsl](INDICADORES/PARETO_FLOW_V2_CONCENTRACAO_TRIPLA.ntsl) | Indicador temporal: volume financeiro, contratos e deslocamento | FONTE EXPERIMENTAL; auditoria independente de Volume e deslocamento documentada; Quantity e compilação pendentes |
 | [VOLUME_FINANCEIRO_V1.ntsl](INDICADORES/VOLUME_FINANCEIRO_V1.ntsl) | Volume financeiro + média móvel | FONTE PUBLICADO — compilação pendente |
+| [MM_DIARIA_V1.ntsl](INDICADORES/MM_DIARIA_V1.ntsl) | SMA de período fixo, reiniciada por abertura configurada do pregão | FONTE EXPERIMENTAL — compilação e validação pendentes |
 
 ## Validação V2
 
@@ -47,6 +48,11 @@ Diretório exclusivo para fontes escritos em NTSL. Códigos de outras linguagens
 
 - [Auditoria matemática PARETO FLOW V1 — WINFUT](TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WINFUT.md)
 - [Auditoria matemática PARETO FLOW V1 — WDOFUT](TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WDOFUT.md)
+
+## Média Móvel Diária V1
+
+- [Especificação técnica](../docs/MM_DIARIA_ESPECIFICACAO_V1.md)
+- [Roteiro de validação](TESTES/ROTEIRO_VALIDACAO_MM_DIARIA_V1.md)
 
 ## Critério de aceitação
 
