@@ -34,15 +34,16 @@ Diretório exclusivo para fontes escritos em NTSL. Códigos de outras linguagens
 | Fonte | Tipo | Estado |
 |---|---|---|
 | [PARETO_FLOW_V1_PROTOTIPO.ntsl](INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl) | Indicador temporal | COMPILADO; três janelas WINFUT reconciliadas; validação WDOFUT e testes funcionais pendentes |
-| [PARETO_FLOW_V2_CONCENTRACAO_TRIPLA.ntsl](INDICADORES/PARETO_FLOW_V2_CONCENTRACAO_TRIPLA.ntsl) | Indicador temporal: volume financeiro, contratos e deslocamento | FONTE EXPERIMENTAL; compilação e reconciliação pendentes |
+| [PARETO_FLOW_V2_CONCENTRACAO_TRIPLA.ntsl](INDICADORES/PARETO_FLOW_V2_CONCENTRACAO_TRIPLA.ntsl) | Indicador temporal: volume financeiro, contratos e deslocamento | FONTE EXPERIMENTAL; auditoria independente de Volume e deslocamento documentada; Quantity e compilação pendentes |
 | [VOLUME_FINANCEIRO_V1.ntsl](INDICADORES/VOLUME_FINANCEIRO_V1.ntsl) | Volume financeiro + média móvel | FONTE PUBLICADO — compilação pendente |
 
 ## Validação V2
 
 - [Especificação técnica V2](../docs/PARETO_FLOW_ESPECIFICACAO_TECNICA_V2.md)
 - [Roteiro de validação V2](TESTES/ROTEIRO_VALIDACAO_PARETO_FLOW_V2.md)
+- [Auditoria matemática V2 — WINFUT e WDOFUT](TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V2.md)
 
-## Auditorias
+## Auditorias V1
 
 - [Auditoria matemática PARETO FLOW V1 — WINFUT](TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WINFUT.md)
 - [Auditoria matemática PARETO FLOW V1 — WDOFUT](TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WDOFUT.md)
