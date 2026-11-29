@@ -51,6 +51,11 @@ begin
   if (ContagemCandles = 0) then
     AguardandoAbertura := True;
 
+  // Detecta a abertura mesmo quando o grafico nao carrega candles pre-abertura:
+  // a data do candle mudou e o horario ja alcancou a abertura configurada.
+  if (Date <> Date[1]) and (TimeExchange >= HoraInicioPregao) then
+    AguardandoAbertura := True;
+
   // Primeiro candle avaliado a partir da abertura: zera a janela da sessao.
   if (AguardandoAbertura = True) and (TimeExchange >= HoraInicioPregao) then
   begin
