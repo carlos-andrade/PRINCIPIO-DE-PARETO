@@ -38,6 +38,7 @@ Aplicação exploratória do Princípio de Pareto ao fluxo de mercado, com foco 
 - [Arquitetura V1](docs/PARETO_FLOW_ARQUITETURA_V1.md)
 - [Estudo aplicado ao mercado futuro](aplicacoes/PARETO_FLOW_MERCADO_FUTURO.md)
 - [Diretório exclusivo de código NTSL](NTSL/README.md)
+- [Padrão obrigatório de cabeçalho dos indicadores NTSL](docs/PADRAO_CABECALHO_INDICADORES_NTSL.md)
 - [Protótipo temporal NTSL V1](NTSL/INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl)
 - [Indicador NTSL V2 — concentração tripla](NTSL/INDICADORES/PARETO_FLOW_V2_CONCENTRACAO_TRIPLA.ntsl)
 - [Roteiro de validação V2](NTSL/TESTES/ROTEIRO_VALIDACAO_PARETO_FLOW_V2.md)
