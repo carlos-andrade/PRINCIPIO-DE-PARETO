@@ -1,26 +1,52 @@
 // ============================================================================
-// PROJETO : PRINCIPIO DE PARETO
-// MODULO  : PARETO FLOW V1 — PROTOTIPO TEMPORAL
-// TIPO    : INDICADOR
-// LINGUAGEM: NTSL 4.4
-// PLATAFORMA: PROFIT ONE / NTSL 4.4
-// MERCADOS: WINFUT e WDOFUT — aplicar separadamente em cada grafico
-// VERSAO  : 1.0.1
-// ESTADO  : COMPILADO EM WINFUT E WDOFUT; VALIDACAO FUNCIONAL PENDENTE
+// IDENTIFICACAO
+// PROJETO       : PRINCIPIO DE PARETO
+// NOME          : PARETO FLOW V1 — PROTOTIPO TEMPORAL
+// ID            : PP-NTSL-IND-001
+// TIPO          : INDICADOR
+// VERSAO        : 1.0.2
+// LINGUAGEM     : NTSL 4.4
+// PLATAFORMA    : PROFIT ONE
+// MERCADOS      : WINFUT e WDOFUT (aplicar separadamente)
+// GRAFICO       : Temporal; nao pressupoe grafico de 60.000 negocios
+// ESTADO        : COMPILADO EM WINFUT E WDOFUT; VALIDACAO FUNCIONAL PENDENTE
 //
-// PLOT 1: participacao do volume financeiro dos candles do grupo superior.
-// PLOT 2: participacao do deslocamento absoluto dos candles do grupo superior.
+// FINALIDADE
+// Medir a concentracao temporal do volume financeiro e do deslocamento
+// absoluto dos fechamentos, selecionando os maiores valores de uma janela.
 //
-// LIMITACOES:
-// - Analise temporal por candles; nao calcula concentracao por nivel de preco.
-// - CorteSuperiorPct e parametro de analise; nao presume relacao 80/20.
-// - Volume e volume financeiro; Quantity representa contratos negociados.
-// - Nao utiliza agressao, book, participantes ou dados intrabar.
-// - Nao identifica absorcao institucional e nao envia ordens.
-// - Compilacao e plotagem confirmadas pelo utilizador em WINFUT e WDOFUT.
-// - A exatidao matematica e a validacao funcional ainda estao pendentes.
+// ENTRADAS / PARAMETROS
+// Janela             : candles analisados (2 a 200; padrao 50).
+// CorteSuperiorPct   : percentual de observacoes selecionadas (padrao 20%).
+//
+// SAIDAS / PLOTS
+// Plot 1             : participacao do volume financeiro do grupo superior.
+// Plot 2             : participacao do deslocamento absoluto do grupo superior.
+//
+// DADOS E DEPENDENCIAS
+// Series nativas     : Volume, Close.
+// Dependencias       : nenhuma funcao externa ou indicador auxiliar.
+//
+// METODO E PREMISSAS
+// Ordenacao decrescente independente por metrica; corte = max(1, Round()).
+// Deslocamento = Abs(Close atual - Close anterior).
+//
+// LIMITACOES / SEGURANCA
+// Nao calcula volume-at-price, agressao, book, participantes ou fluxo intrabar.
+// Nao identifica absorcao institucional, nao gera sinais nem envia ordens.
+// O corte e parametrico; nao presume relacao 80/20.
+// Volume e volume financeiro; Quantity representa contratos negociados.
+// A exatidao matematica e a validacao funcional permanecem pendentes.
+//
+// VALIDACAO
+// Compilacao: confirmada pelo utilizador em WINFUT e WDOFUT.
+// Validacao funcional, reconciliacao independente e testes: PENDENTES.
+//
+// HISTORICO
+// 1.0.2 — 2026-11-29 — Inclusao do cabecalho tecnico padronizado; logica preservada.
+// 1.0.1 — Versao anterior.
 // ============================================================================
-
+ 
 input
   Janela(50);
   CorteSuperiorPct(20);
