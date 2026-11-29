@@ -44,6 +44,7 @@ Não considerar um indicador conforme se faltar qualquer secção obrigatória. 
 | [PARETO_FLOW_V2_CONCENTRACAO_TRIPLA.ntsl](INDICADORES/PARETO_FLOW_V2_CONCENTRACAO_TRIPLA.ntsl) | Indicador temporal: volume financeiro, contratos e deslocamento | FONTE EXPERIMENTAL; auditoria independente de Volume e deslocamento documentada; Quantity e compilação pendentes |
 | [VOLUME_FINANCEIRO_V1.ntsl](INDICADORES/VOLUME_FINANCEIRO_V1.ntsl) | Volume financeiro + média móvel | FONTE PUBLICADO — compilação pendente |
 | [MM_DIARIA_V1.ntsl](INDICADORES/MM_DIARIA_V1.ntsl) | SMA de período fixo, reiniciada por abertura configurada do pregão | FONTE EXPERIMENTAL — compilação e validação pendentes |
+| [MEF_DIARIA_V1.ntsl](INDICADORES/MEF_DIARIA_V1.ntsl) | OHLC4 ponderado naturalmente por Quantity; janela intrapregão | FONTE EXPERIMENTAL — compilação e validação pendentes |
 
 ## Validação V2
 
@@ -60,6 +61,11 @@ Não considerar um indicador conforme se faltar qualquer secção obrigatória. 
 
 - [Especificação técnica](../docs/MM_DIARIA_ESPECIFICACAO_V1.md)
 - [Roteiro de validação](TESTES/ROTEIRO_VALIDACAO_MM_DIARIA_V1.md)
+
+## Média de Equilíbrio de Fluxo Diária V1
+
+- [Especificação técnica](../docs/MEF_DIARIA_ESPECIFICACAO_V1.md)
+- [Roteiro de validação](TESTES/ROTEIRO_VALIDACAO_MEF_DIARIA_V1.md)
 
 ## Critério de aceitação
 
