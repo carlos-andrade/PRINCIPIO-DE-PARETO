@@ -8,8 +8,8 @@
 | Branch de trabalho | main |
 | Fase atual | Fase 4 — Ferramentas e validação |
 | Estado geral | EM_CURSO |
-| Bloqueio principal | Compilar e reconciliar PARETO FLOW V2; concluir validação WDOFUT V1 e testes funcionais |
-| Próximo marco | Compilar V2, confirmar os três plots e reconciliar Volume, Quantity e deslocamento |
+| Bloqueio principal | Compilar e validar PARETO FLOW V2 no Profit; reconciliar Quantity e conferir as amostras WDOFUT |
+| Próximo marco | Compilar V2, confirmar os três plots e concluir reconciliação nativa de Quantity |
 
 ## Fase 0 — Fundação
 - [x] Reconhecer o repositório e confirmar permissões
@@ -45,27 +45,33 @@
 - [x] Criar diretório exclusivo `NTSL/` e organizar o fonte em `NTSL/INDICADORES/`
 - [x] Corrigir inconsistências estáticas identificadas no protótipo
 - [x] Criar roteiro de validação e casos de teste
-- [x] Compilar o protótipo no Profit One e confirmar os dois plots no gráfico WINFUT
-- [x] Reproduzir independentemente duas janelas WINFUT com coincidência dos dois plots após arredondamento
-- [x] Confirmar timestamp e reconciliar a amostra C WINFUT (23/09/2026 13:13)
-- [x] Reconciliar a amostra B WINFUT (11/06/2026 15:32): 21,23% / 46,41% coincidentes com Profit
-- [x] Reconciliar três janelas WINFUT com cálculo independente e comparação no Profit
-- [x] Inspecionar planilha WDOFUT e calcular três janelas de referência
+- [x] Compilar o protótipo V1 no Profit One e confirmar os dois plots no gráfico WINFUT
+- [x] Reproduzir independentemente três janelas WINFUT V1 com coincidência dos dois plots após arredondamento
+- [x] Confirmar timestamps e reconciliar três amostras WINFUT V1
+- [x] Inspecionar planilhas WINFUT e WDOFUT e confirmar a coluna 68 como volume financeiro
+- [x] Confirmar duplicidade integral entre as colunas 66 e 68 nos dois ficheiros
+- [x] Confirmar que a coluna 67 corresponde à média móvel de 20 observações da coluna 68, não a Quantity
+- [x] Recalcular independentemente três janelas WINFUT para Volume e deslocamento
+- [x] Recalcular independentemente três janelas WDOFUT para Volume e deslocamento
+- [x] Testar a fórmula independente de concentração em casos matemáticos controlados
+- [x] Documentar auditoria matemática V2 com seis janelas e limitações de fonte
 - [ ] Conferir as três janelas WDOFUT no Profit: 27/11/2026 18:02; 23/09/2026 13:10; 11/06/2026 15:31
-- [ ] Executar casos funcionais T1–T7
-- [ ] Reconciliar os casos funcionais T1–T7
-- [ ] Validar em WINFUT e WDOFUT com dados históricos e replay
-- [ ] Compilar e validar PARETO FLOW V2 no Profit One
-- [ ] Reconciliar Plot 2 (Quantity) com a série nativa de contratos negociados
+- [ ] Obter série nativa Quantity e reconciliar Plot 2
+- [ ] Compilar PARETO FLOW V2 no Profit One e confirmar os três plots em WINFUT e WDOFUT
+- [ ] Executar casos funcionais V2-T01 a V2-T09
+- [ ] Testar sensibilidade em janelas 20, 50 e 100 e cortes 10%, 20%, 30% e 50%
+- [ ] Validar em replay/histórico e em amostra fora da amostra
 - [ ] Implementar concentração por preço com fonte de dados compatível
 
 ## Evidências e referências
 
-- Código NTSL: [PARETO_FLOW_V1_PROTOTIPO.ntsl](../NTSL/INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl)
-- Roteiro de validação: [ROTEIRO_VALIDACAO_PARETO_FLOW_V1.md](../NTSL/TESTES/ROTEIRO_VALIDACAO_PARETO_FLOW_V1.md)
-- Auditoria matemática WINFUT: [AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WINFUT.md](../NTSL/TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WINFUT.md)
-- Auditoria matemática WDOFUT: [AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WDOFUT.md](../NTSL/TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WDOFUT.md)
-- Inventário NTSL: [NTSL/README.md](../NTSL/README.md)
+- Código NTSL V1: [PARETO_FLOW_V1_PROTOTIPO.ntsl](../NTSL/INDICADORES/PARETO_FLOW_V1_PROTOTIPO.ntsl)
+- Código NTSL V2: [PARETO_FLOW_V2_CONCENTRACAO_TRIPLA.ntsl](../NTSL/INDICADORES/PARETO_FLOW_V2_CONCENTRACAO_TRIPLA.ntsl)
+- Especificação V2: [PARETO_FLOW_ESPECIFICACAO_TECNICA_V2.md](PARETO_FLOW_ESPECIFICACAO_TECNICA_V2.md)
+- Roteiro de validação V2: [ROTEIRO_VALIDACAO_PARETO_FLOW_V2.md](../NTSL/TESTES/ROTEIRO_VALIDACAO_PARETO_FLOW_V2.md)
+- Auditoria matemática V2: [AUDITORIA_MATEMATICA_PARETO_FLOW_V2.md](../NTSL/TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V2.md)
+- Auditoria matemática WINFUT V1: [AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WINFUT.md](../NTSL/TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WINFUT.md)
+- Auditoria matemática WDOFUT V1: [AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WDOFUT.md](../NTSL/TESTES/AUDITORIA_MATEMATICA_PARETO_FLOW_V1_WDOFUT.md)
 
 ## Regra de avanço
 
