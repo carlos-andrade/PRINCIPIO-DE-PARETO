@@ -19,6 +19,12 @@ Diretório exclusivo para fontes escritos em NTSL. Códigos de outras linguagens
 - `FUNCOES/`: componentes reutilizáveis NTSL.
 - `TESTES/`: roteiros, casos de teste e evidências de validação específicas dos fontes NTSL.
 
+## Regra obrigatória de cabeçalho
+
+Todo indicador NTSL deve iniciar com o cabeçalho técnico padronizado definido em [PADRAO_CABECALHO_INDICADORES_NTSL.md](../docs/PADRAO_CABECALHO_INDICADORES_NTSL.md). O cabeçalho deve identificar, no mínimo: projeto, nome, ID, tipo, versão, linguagem, plataforma, mercado/gráfico, estado, finalidade, parâmetros, saídas, dados/dependências, método, limitações, validação e histórico de versões.
+
+Não considerar um indicador conforme se faltar qualquer secção obrigatória. Quando um campo não se aplicar, declarar explicitamente "NÃO SE APLICA" — não omitir nem inventar informação. Atualizar a versão e o histórico sempre que o fonte for alterado. Mudança apenas documental não autoriza declarar compilação ou validação funcional.
+
 ## Regras de desenvolvimento
 
 1. Cada fonte deve declarar versão, plataforma, finalidade, estado e limitações no cabeçalho.
@@ -28,6 +34,7 @@ Diretório exclusivo para fontes escritos em NTSL. Códigos de outras linguagens
 5. Distinguir dados nativos, estimativas e proxies.
 6. Código experimental deve permanecer identificado como experimental.
 7. O desenvolvimento deve seguir o Manual NTSL fornecido ao projeto e as regras de governança aplicáveis.
+8. Cabeçalho obrigatório em todos os indicadores novos e existentes.
 
 ## Inventário
 
