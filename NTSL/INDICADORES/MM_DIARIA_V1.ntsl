@@ -1,35 +1,48 @@
 // ============================================================================
-// PROJETO   : PRINCIPIO DE PARETO
-// MODULO    : MEDIA MOVEL DIARIA COM REINICIALIZACAO POR PREGAO
-// TIPO      : INDICADOR
-// LINGUAGEM : NTSL 4.4
-// PLATAFORMA: PROFIT ONE
-// MERCADOS  : WINFUT e WDOFUT (aplicar separadamente; horario configuravel)
-// VERSAO    : 1.0.0
-// ESTADO    : FONTE EXPERIMENTAL — COMPILACAO E VALIDACAO PENDENTES
+// IDENTIFICACAO
+// PROJETO       : PRINCIPIO DE PARETO
+// NOME          : MEDIA MOVEL DIARIA COM REINICIALIZACAO POR PREGAO
+// ID            : PP-NTSL-IND-004
+// TIPO          : INDICADOR
+// VERSAO        : 1.0.1
+// LINGUAGEM     : NTSL 4.4
+// PLATAFORMA    : PROFIT ONE
+// MERCADOS      : WINFUT e WDOFUT (aplicar separadamente)
+// GRAFICO       : Temporal ou atemporal; sujeito a candles que cruzem a abertura
+// ESTADO        : FONTE EXPERIMENTAL; COMPILACAO E VALIDACAO PENDENTES
 //
-// OBJETIVO:
-// Calcular uma SMA de periodo fixo usando exclusivamente os fechamentos dos
-// candles pertencentes ao pregao corrente. A janela e reiniciada na abertura
-// configurada. A linha so e plotada depois de existirem N candles da sessao.
+// FINALIDADE
+// Calcular uma SMA de periodo fixo usando fechamentos do pregao corrente,
+// reiniciando a janela na abertura configurada.
 //
-// PARAMETROS:
-// PeriodoMedia      : quantidade de candles da janela (padrao 20).
-// HoraInicioPregao  : horario de abertura no timezone da bolsa (padrao 0900).
+// ENTRADAS / PARAMETROS
+// PeriodoMedia       : quantidade de candles da janela (padrao 20).
+// HoraInicioPregao   : abertura no timezone da bolsa (padrao 0900).
 //
-// LIMITACOES:
-// - O reset e identificado pela transicao de TimeExchange para o horario
-//   configurado, usando uma flag armada antes da abertura.
-// - O grafico precisa conter ao menos um candle anterior ao horario de abertura
-//   para armar o reset em cada sessao. No primeiro candle carregado, o estado
-//   e inicializado; a validacao em historico deve confirmar os dias seguintes.
-// - Em graficos atemporais, um candle pode atravessar o horario de abertura.
-//   O reset so pode ocorrer na avaliacao do candle cujo horario de abertura ja
-//   esteja no horario configurado; nao ha fracionamento intrabar.
-// - HoraInicioPregao deve corresponder ao inicio da sessao que se pretende
-//   analisar. Sessoes noturnas ou horarios especiais exigem configuracao propria.
-// - Nao gera sinais, nao envia ordens e nao utiliza dados de outros ativos.
-// - Compilacao e comportamento ainda precisam ser confirmados no Profit One.
+// SAIDAS / PLOTS
+// Plot 1             : SMA da sessao, exibida apos N candles validos.
+//
+// DADOS E DEPENDENCIAS
+// Series nativas     : Date, TimeExchange, Close.
+// Dependencias       : nenhuma funcao externa ou indicador auxiliar.
+//
+// METODO E PREMISSAS
+// Soma movel dos fechamentos, limitada a PeriodoMedia candles desde a abertura.
+// O estado de reinicializacao e armado antes da abertura ou na mudanca de data.
+//
+// LIMITACOES / SEGURANCA
+// Exige validacao de transicao de sessao em historico e replay.
+// Candle atemporal que atravesse a abertura nao e fracionado intrabar.
+// Sessoes noturnas/horarios especiais exigem configuracao propria.
+// Nao gera sinais, nao envia ordens e nao utiliza dados de outros ativos.
+//
+// VALIDACAO
+// Compilacao, reset por sessao, contagem e SMA contra calculo independente:
+// PENDENTES no Profit One.
+//
+// HISTORICO
+// 1.0.1 — 2026-11-29 — Inclusao do cabecalho tecnico padronizado; logica preservada.
+// 1.0.0 — Versao inicial.
 // ============================================================================
 
 input
